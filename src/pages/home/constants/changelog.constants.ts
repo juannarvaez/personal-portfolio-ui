@@ -1,7 +1,7 @@
-import type { Texts } from '@/i18n'
+import type { HomeTexts } from '../home.i18n'
 
-/** Key of a release's copy in `Texts['home']['changelog']['releases']`. */
-export type ReleaseId = keyof Texts['home']['changelog']['releases']
+/** Key of a release's copy in `HomeTexts['changelog']['releases']`. */
+export type ReleaseId = keyof HomeTexts['changelog']['releases']
 
 /**
  * One career "release" in the changelog. Its title lives in the i18n

@@ -1,10 +1,10 @@
-import type { Texts } from '@/i18n'
+import type { HomeTexts } from '../home.i18n'
 
-/** Key of a position's copy in `Texts['home']['changelog']['positions']`. */
-export type PositionId = keyof Texts['home']['changelog']['positions']
+/** Key of a position's copy in `HomeTexts['changelog']['positions']`. */
+export type PositionId = keyof HomeTexts['changelog']['positions']
 
-/** Key of a work location's label in `Texts['home']['changelog']['locations']`. */
-export type LocationId = keyof Texts['home']['changelog']['locations']
+/** Key of a work location's label in `HomeTexts['changelog']['locations']`. */
+export type LocationId = keyof HomeTexts['changelog']['locations']
 
 /**
  * One position of the "Work experience" view, as listed on LinkedIn.

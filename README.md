@@ -99,12 +99,17 @@ Usage rules are documented next to the tokens in `src/index.css`.
 
 The site ships in English and Spanish with a small, dependency-free setup in `src/i18n/`:
 
-- `locales/en.ts` is the source of truth; `locales/es.ts` is typed against it, so a missing or
-  extra key fails the type-check (and a test compares both key sets).
+- Copy used by one page lives next to it, with both languages side by side:
+  `pages/home/home.i18n.ts` exports `homeTexts: Localized<HomeTexts>`. English defines the shape,
+  so a missing or extra Spanish key fails the type-check. Read it with
+  `const t = useTexts(homeTexts)`.
+- Copy shared across modules (the language switch) lives in `locales/en.ts` and `locales/es.ts`,
+  read with `const { dictionary } = useI18n()`.
+- Text that includes data is a function that handles plurals
+  (`body: (count: number) => ...`), never a string with a hardcoded number.
 - `LocaleProvider` (mounted in `App.tsx`) picks the initial locale from localStorage, then the
   browser language, then English. It persists changes and keeps `<html lang>` in sync.
-- In components, read copy with `const { dictionary, locale, setLocale } = useI18n()` and
-  render `dictionary.home.tagline`, etc. Never hard-code user-facing text in JSX.
 
-To add copy, add the key to `en.ts`, then the TypeScript error in `es.ts` tells you where its
-translation goes.
+To add copy, add the key to the English object, then the TypeScript error in the Spanish one tells
+you where its translation goes. The full rules are in section 6 of
+[docs/CODE_STANDARS.md](docs/CODE_STANDARS.md).

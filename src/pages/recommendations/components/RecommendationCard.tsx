@@ -2,9 +2,10 @@ import { useId, useState } from 'react'
 import { Avatar } from '@/components/Avatar'
 import { Card } from '@/components/Card'
 import { ArrowUpRightIcon } from '@/components/icons'
-import { useI18n } from '@/i18n'
+import { useI18n, useTexts } from '@/i18n'
 import { formatMonthYear } from '@/utils/formatDate'
 import type { Recommendation } from '../constants/recommendations.constants'
+import { recommendationsTexts } from '../recommendations.i18n'
 
 export interface RecommendationCardProps {
   recommendation: Recommendation
@@ -29,8 +30,8 @@ function shortRole(role: string) {
  * expands it in place.
  */
 export function RecommendationCard({ recommendation }: RecommendationCardProps) {
-  const { locale, dictionary } = useI18n()
-  const t = dictionary.recommendations
+  const { locale } = useI18n()
+  const t = useTexts(recommendationsTexts)
   const copy = t.items[recommendation.id]
   const [expanded, setExpanded] = useState(false)
   const bodyId = useId()

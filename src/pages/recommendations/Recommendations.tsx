@@ -7,7 +7,7 @@ import { ArrowLeftIcon, ChevronLeftIcon, ChevronRightIcon } from '@/components/i
 import { LanguageSwitch } from '@/components/LanguageSwitch'
 import { PageBackground } from '@/components/PageBackground'
 import { SegmentedControl } from '@/components/SegmentedControl'
-import { useI18n } from '@/i18n'
+import { useTexts } from '@/i18n'
 import { cn } from '@/utils/cn'
 import { RecommendationCard } from './components/RecommendationCard'
 import {
@@ -16,6 +16,7 @@ import {
   recommendations,
   type RecommendationFilter,
 } from './constants/recommendations.constants'
+import { recommendationsTexts } from './recommendations.i18n'
 
 /** Static data, so the per-filter counts and the summary are computed once. */
 const filterCounts = Object.fromEntries(
@@ -39,8 +40,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
  * glass toolbar (arrows, position, relationship filters) and a summary row.
  */
 export function Recommendations() {
-  const { dictionary } = useI18n()
-  const t = dictionary.recommendations
+  const t = useTexts(recommendationsTexts)
   const [filter, setFilter] = useState<RecommendationFilter>('all')
   const [index, setIndex] = useState(0)
 
@@ -65,7 +65,7 @@ export function Recommendations() {
     setIndex(0)
   }
 
-  const slideLabel = (i: number, total: number) => `${i + 1} ${t.of} ${total}`
+  const slideLabel = (i: number, total: number) => t.slidePosition(i + 1, total)
 
   return (
     <div className="relative isolate min-h-screen overflow-x-hidden">

@@ -1,5 +1,6 @@
 import { Modal } from '@/components/Modal'
-import { useI18n } from '@/i18n'
+import { useTexts } from '@/i18n'
+import { homeTexts } from '../home.i18n'
 
 export interface HowIPlaySupportModalProps {
   open: boolean
@@ -15,15 +16,15 @@ const principleIds = ['communicate', 'prioritize', 'badNews', 'needFromYou'] as 
  * each with a mono label and a short answer.
  */
 export function HowIPlaySupportModal({ open, onClose }: HowIPlaySupportModalProps) {
-  const { dictionary } = useI18n()
-  const t = dictionary.home.howIPlaySupport
+  const texts = useTexts(homeTexts)
+  const t = texts.howIPlaySupport
 
   return (
     <Modal
       open={open}
       onClose={onClose}
       eyebrow="03"
-      title={dictionary.home.sections.howIPlaySupport.title}
+      title={texts.sections.howIPlaySupport.title}
       description={t.description}
       closeLabel={t.close}
     >

@@ -5,22 +5,24 @@ import { Badge } from '@/components/Badge'
 import { Card } from '@/components/Card'
 import { LanguageSwitch } from '@/components/LanguageSwitch'
 import { PageBackground } from '@/components/PageBackground'
+import { useTexts } from '@/i18n'
+import { cn } from '@/utils/cn'
 import { floatSeed } from '@/utils/floatSeed'
 import { ChangelogModal } from './components/ChangelogModal'
 import { ContactModal } from './components/ContactModal'
 import { HowIPlaySupportModal } from './components/HowIPlaySupportModal'
 import { DecisionLogModal } from './components/DecisionLogModal'
+import { decisions } from './constants/decisionLog.constants'
 import { sectionPreviews, type HomeModalId } from './constants/home.constants'
 import { useConstellationLines } from './hooks/useConstellationLines'
-import { useI18n } from '@/i18n'
-import { cn } from '@/utils/cn'
+import { homeTexts } from './home.i18n'
 
 /** Focus ring shared by the interactive card wrappers (link or button). */
 const cardTriggerClasses =
   'block w-full cursor-pointer rounded-4xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'
 
 export function Home() {
-  const { dictionary } = useI18n()
+  const t = useTexts(homeTexts)
   const { containerRef, cardRefs, segments, hub } = useConstellationLines(sectionPreviews.length)
   // One random float phase per card, fixed for the lifetime of the page
   const [floatSeeds] = useState(() => sectionPreviews.map(() => floatSeed()))
@@ -35,9 +37,7 @@ export function Home() {
         className="relative isolate flex min-h-screen w-full items-center justify-center overflow-hidden"
       >
         <span className="absolute top-4 left-4 text-brand">Ing. Juan C. Narváez</span>
-        <span className="absolute bottom-4 left-4 text-label">
-          Cali, Colombia · UTC-5 · Remote on US time zones
-        </span>
+        <span className="absolute bottom-4 left-4 text-label">{t.location}</span>
         <LanguageSwitch className="absolute top-4 right-4" />
         <PageBackground />
 
@@ -73,7 +73,7 @@ export function Home() {
           <section className="relative flex flex-col items-center self-center text-center [--portrait-h:clamp(18rem,55dvh,760px)] md:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-span-6 lg:row-start-1 lg:max-w-sm xl:max-w-none">
             <img
               src={profilePortrait}
-              alt={dictionary.home.portraitAlt}
+              alt={t.portraitAlt}
               width={431}
               height={760}
               decoding="async"
@@ -81,13 +81,13 @@ export function Home() {
             />
             {/* Pulled up over the portrait's faded bottom, proportional to its height */}
             <div className="relative z-10 mt-[calc(-0.10*var(--portrait-h))] flex flex-col items-center">
-              <Badge items={dictionary.home.status} />
+              <Badge items={t.status} />
               <h1 className="xl:whitespace-nowrap">
-                {dictionary.home.headline.first}
-                <br /> {dictionary.home.headline.second}
+                {t.headline.first}
+                <br /> {t.headline.second}
               </h1>
-              <p>{dictionary.home.tagline}</p>
-              <p>{dictionary.home.cta}</p>
+              <p>{t.tagline}</p>
+              <p>{t.cta}</p>
             </div>
           </section>
 
@@ -103,11 +103,12 @@ export function Home() {
                 blur={4}
               >
                 <div>
-                  <h3 className="text-text-primary">
-                    {dictionary.home.sections[preview.id].title}
-                  </h3>
+                  <h3 className="text-text-primary">{t.sections[preview.id].title}</h3>
                   <p className="text-label text-text-secondary">
-                    {dictionary.home.sections[preview.id].body}
+                    {/* The decision log card shows a live count, so its copy is a function */}
+                    {preview.id === 'decisionLog'
+                      ? t.sections.decisionLog.body(decisions.length)
+                      : t.sections[preview.id].body}
                   </p>
                 </div>
               </Card>

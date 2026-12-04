@@ -1,7 +1,8 @@
 import { Modal } from '@/components/Modal'
-import { useI18n } from '@/i18n'
+import { useTexts } from '@/i18n'
 import { cn } from '@/utils/cn'
 import { CONTACT_EMAIL, LINKEDIN_URL } from '../constants/contact.constants'
+import { homeTexts } from '../home.i18n'
 
 export interface ContactModalProps {
   open: boolean
@@ -18,15 +19,15 @@ const actionClasses =
  * outlined link, and location / time zone details.
  */
 export function ContactModal({ open, onClose }: ContactModalProps) {
-  const { dictionary } = useI18n()
-  const t = dictionary.home.contact
+  const texts = useTexts(homeTexts)
+  const t = texts.contact
 
   return (
     <Modal
       open={open}
       onClose={onClose}
       eyebrow="04"
-      title={dictionary.home.sections.contact.title}
+      title={texts.sections.contact.title}
       description={t.description}
       closeLabel={t.close}
     >
@@ -45,7 +46,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
           </a>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            aria-label={`${t.emailLabel}: ${CONTACT_EMAIL}`}
+            aria-label={t.emailLabel(CONTACT_EMAIL)}
             className={cn(
               actionClasses,
               'border border-border-control text-text-primary hover:bg-white/50',
@@ -55,7 +56,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
           </a>
         </div>
 
-        <p className="text-label text-text-secondary">{t.location}</p>
+        <p className="text-label text-text-secondary">{texts.location}</p>
       </div>
     </Modal>
   )
