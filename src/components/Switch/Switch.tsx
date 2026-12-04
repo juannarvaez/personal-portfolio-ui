@@ -122,8 +122,16 @@ export function Switch({
   const paneTint = labels || !isOn ? 'bg-glass-control' : 'bg-accent'
 
   const thumbLayout = labels
-    ? `top-1 left-1 h-9 w-[calc(50%-0.25rem)] ${blueGlassThumbClasses} ${isOn ? 'translate-x-full' : 'translate-x-0'}`
-    : `top-0.5 left-0.5 h-6 w-[2.375rem] bg-surface-white ${solidThumbShadow} ${isOn ? 'translate-x-[1.375rem]' : 'translate-x-0'}`
+    ? cn(
+        'top-1 left-1 h-9 w-[calc(50%-0.25rem)]',
+        blueGlassThumbClasses,
+        isOn ? 'translate-x-full' : 'translate-x-0',
+      )
+    : cn(
+        'top-0.5 left-0.5 h-6 w-[2.375rem] bg-surface-white',
+        solidThumbShadow,
+        isOn ? 'translate-x-[1.375rem]' : 'translate-x-0',
+      )
 
   return (
     <button

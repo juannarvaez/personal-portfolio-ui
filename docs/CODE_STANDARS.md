@@ -443,6 +443,9 @@ time, it memoizes components, hooks, values, functions and JSX.
   Their names mirror the Figma variables. It is the only place where raw values such as hex codes
   appear. _Why: Figma is the source of truth, and `@theme` also exposes each token as a CSS
   variable (`var(--color-accent)`)._
+- A token whose value reads a variable set on each element (such as `var(--float-seed)` in
+  `--animate-float`) MUST go in a `@theme inline` block. _Why: a regular `@theme` variable is
+  resolved on `:root`, where the per-element variable does not exist._
 - The color usage rules (one primary button per view, long text on `glass-plate`, and so on) live
   next to the tokens in `src/index.css`, and components MUST follow them.
 - Components MUST use color tokens only. The one exception is `white` and `black` with opacity

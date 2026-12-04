@@ -11,7 +11,7 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'child
 
 /**
  * Small liquid glass pill for short metadata: versions, status, categories.
- * Mono label type in accent blue (accent marks versions, see tailwind.config.js)
+ * Mono label type in accent blue (accent marks versions: color rule 01 in src/index.css)
  * on a glass plate (66% white, the most opaque glass level) with the shared
  * gradient rim (`glass-rim`).
  *
