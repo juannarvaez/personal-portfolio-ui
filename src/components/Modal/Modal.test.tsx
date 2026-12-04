@@ -25,6 +25,7 @@ describe('Modal', () => {
   })
 
   it('asks to close from the close button, Esc and the backdrop', async () => {
+    const user = userEvent.setup()
     const onClose = vi.fn()
     render(
       <Modal open onClose={onClose} title="Decision log" closeLabel="Close">
@@ -33,13 +34,14 @@ describe('Modal', () => {
     )
     const dialog = screen.getByRole('dialog')
 
-    await userEvent.click(screen.getByRole('button', { name: 'Close' }))
+    await user.click(screen.getByRole('button', { name: 'Close' }))
+    // jsdom does not turn Esc into the dialog cancel event, so fire the event Esc produces
     fireEvent(dialog, new Event('cancel', { cancelable: true }))
-    fireEvent.click(dialog)
+    await user.click(dialog)
     expect(onClose).toHaveBeenCalledTimes(3)
 
     // Clicks inside the panel do not close it
-    fireEvent.click(screen.getByText('Body'))
+    await user.click(screen.getByText('Body'))
     expect(onClose).toHaveBeenCalledTimes(3)
   })
 })

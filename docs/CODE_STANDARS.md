@@ -627,13 +627,16 @@ The target is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA. Every UI chang
   `getByTestId` only as a last resort. _Why: roles are how assistive technology sees the page,
   so the tests also check accessibility._
 - Simulate user actions with `const user = userEvent.setup()` at the start of the test, then
-  `await user.click(…)`. You SHOULD NOT use `fireEvent`.
+  `await user.click(…)`. You SHOULD NOT use `fireEvent`, except for events a user cannot cause
+  in jsdom (an image `error`, a dialog `cancel`), with a comment saying so.
 - Mock only what is outside the app: network, time (`vi.useFakeTimers`) and browser APIs that
   jsdom lacks. You MUST NOT mock the project's own components or hooks. Use `vi.fn()` for
   callback props. _Why: mocking your own code means testing the mock._
-- Tests that need the router or the locale SHOULD render through a shared helper in `src/test/`,
-  with a fixed locale. _Why: one place sets up providers, and results do not depend on the
-  machine's language._
+- Tests that need the router or the locale SHOULD render through the shared helpers in
+  `src/test/render.tsx`, which fix the locale (English by default) and return a `user`:
+  `renderWithProviders(<Home />, { path: '/?modal=contact' })` for one page or component, and
+  `renderApp({ path })` for the whole route tree. _Why: one place sets up providers, and results
+  do not depend on the machine's language._
 - Name tests in English and in the present tense: `describe('<Component>')`, then
   `it('<does something> when <condition>')`.
 

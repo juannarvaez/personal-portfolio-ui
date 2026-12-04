@@ -1,14 +1,16 @@
 import { useState } from 'react'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { Carousel } from '@/components/Carousel'
 
 function Harness({ initial = 0 }: { initial?: number }) {
   const [index, setIndex] = useState(initial)
   return (
     <Carousel index={index} onIndexChange={setIndex} aria-label="Quotes">
-      <p>First</p>
-      <p>Second</p>
-      <p>Third</p>
+      {/* Focusable content, like the real cards: the keys work while focus is inside */}
+      <button type="button">First</button>
+      <button type="button">Second</button>
+      <button type="button">Third</button>
     </Carousel>
   )
 }
@@ -41,24 +43,26 @@ describe('Carousel', () => {
     expect(second.firstElementChild).not.toHaveAttribute('inert')
   })
 
-  it('moves with the arrow keys, Home and End, clamped to the range', () => {
+  it('moves with the arrow keys, Home and End, clamped to the range', async () => {
+    const user = userEvent.setup()
     render(<Harness />)
-    const region = screen.getByRole('region')
+    await user.tab()
     const active = () => slides().find((s) => s.getAttribute('aria-hidden') === 'false')
 
-    fireEvent.keyDown(region, { key: 'ArrowLeft' })
+    await user.keyboard('{ArrowLeft}')
     expect(active()).toHaveTextContent('First')
-    fireEvent.keyDown(region, { key: 'ArrowRight' })
+    await user.keyboard('{ArrowRight}')
     expect(active()).toHaveTextContent('Second')
-    fireEvent.keyDown(region, { key: 'End' })
+    await user.keyboard('{End}')
     expect(active()).toHaveTextContent('Third')
-    fireEvent.keyDown(region, { key: 'ArrowRight' })
+    await user.keyboard('{ArrowRight}')
     expect(active()).toHaveTextContent('Third')
-    fireEvent.keyDown(region, { key: 'Home' })
+    await user.keyboard('{Home}')
     expect(active()).toHaveTextContent('First')
   })
 
-  it('brings the peeking slide into focus when clicked', () => {
+  it('brings the peeking slide into focus when clicked', async () => {
+    const user = userEvent.setup()
     const onIndexChange = vi.fn()
     render(
       <Carousel index={0} onIndexChange={onIndexChange} aria-label="Quotes">
@@ -66,7 +70,7 @@ describe('Carousel', () => {
         <p>Second</p>
       </Carousel>,
     )
-    fireEvent.click(slideAt(1))
+    await user.click(slideAt(1))
     expect(onIndexChange).toHaveBeenCalledWith(1)
   })
 })

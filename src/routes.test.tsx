@@ -1,12 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '@/routes'
+import { renderApp } from '@/test/render'
 
-function renderAt(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
-  render(<RouterProvider router={router} />)
-  return router
-}
+const renderAt = (path: string) => renderApp({ path }).router
 
 function Broken(): never {
   throw new Error('Broken page')

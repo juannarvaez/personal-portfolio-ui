@@ -14,6 +14,7 @@ describe('Avatar', () => {
     if (!img) throw new Error('Expected the photo to render')
     expect(img).toHaveAttribute('src', 'https://example.com/ari.jpg')
 
+    // A failed download is not a user action, so there is no userEvent for it
     fireEvent.error(img)
     expect(container.querySelector('img')).toBeNull()
     expect(container.firstElementChild).toHaveTextContent('AW')

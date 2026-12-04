@@ -23,6 +23,7 @@ describe('SegmentedControl', () => {
   })
 
   it('reports the clicked value', async () => {
+    const user = userEvent.setup()
     const onValueChange = vi.fn()
     render(
       <SegmentedControl
@@ -32,7 +33,7 @@ describe('SegmentedControl', () => {
         onValueChange={onValueChange}
       />,
     )
-    await userEvent.click(screen.getByRole('button', { name: 'Peers 4' }))
+    await user.click(screen.getByRole('button', { name: 'Peers 4' }))
     expect(onValueChange).toHaveBeenCalledWith('peers')
   })
 })
