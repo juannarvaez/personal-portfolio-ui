@@ -10,7 +10,8 @@ describe('Avatar', () => {
 
   it('shows the photo and falls back to the initials if it fails', () => {
     const { container } = render(<Avatar name="Ari Woods" src="https://example.com/ari.jpg" />)
-    const img = container.querySelector('img')!
+    const img = container.querySelector('img')
+    if (!img) throw new Error('Expected the photo to render')
     expect(img).toHaveAttribute('src', 'https://example.com/ari.jpg')
 
     fireEvent.error(img)

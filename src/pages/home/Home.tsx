@@ -91,6 +91,8 @@ export function Home() {
           </section>
 
           {sectionPreviews.map((preview, i) => {
+            // A local const keeps its narrowing inside the onClick closure
+            const { modal } = preview
             const card = (
               <Card
                 className="relative flex h-40 w-full max-w-64 animate-float items-end transition-[scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:z-10 hover:scale-105 motion-reduce:animate-none motion-reduce:transition-none"
@@ -122,11 +124,11 @@ export function Home() {
                   <Link to={preview.to} className={cardTriggerClasses}>
                     {card}
                   </Link>
-                ) : preview.modal ? (
+                ) : modal ? (
                   <button
                     type="button"
                     aria-haspopup="dialog"
-                    onClick={() => setOpenModal(preview.modal!)}
+                    onClick={() => setOpenModal(modal)}
                     className={cardTriggerClasses}
                   >
                     {card}

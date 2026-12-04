@@ -15,6 +15,12 @@ function Harness({ initial = 0 }: { initial?: number }) {
 
 const slides = () => screen.getAllByRole('group', { hidden: true })
 
+function slideAt(index: number) {
+  const slide = slides()[index]
+  if (!slide) throw new Error(`Expected a slide at index ${index}`)
+  return slide
+}
+
 describe('Carousel', () => {
   it('labels the region and every slide', () => {
     render(<Harness />)
@@ -27,7 +33,7 @@ describe('Carousel', () => {
 
   it('exposes only the slide in focus', () => {
     render(<Harness initial={1} />)
-    const [first, second, third] = slides()
+    const [first, second, third] = [slideAt(0), slideAt(1), slideAt(2)]
     expect(second).toHaveAttribute('aria-hidden', 'false')
     expect(first).toHaveAttribute('aria-hidden', 'true')
     expect(third).toHaveAttribute('aria-hidden', 'true')
@@ -60,7 +66,7 @@ describe('Carousel', () => {
         <p>Second</p>
       </Carousel>,
     )
-    fireEvent.click(slides()[1])
+    fireEvent.click(slideAt(1))
     expect(onIndexChange).toHaveBeenCalledWith(1)
   })
 })

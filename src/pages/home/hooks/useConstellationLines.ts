@@ -1,8 +1,23 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 
-type Segment = { x1: number; y1: number; x2: number; y2: number }
-type Box = { cx: number; cy: number; hw: number; hh: number }
-type Point = { x: number; y: number }
+interface Segment {
+  x1: number
+  y1: number
+  x2: number
+  y2: number
+}
+
+interface Box {
+  cx: number
+  cy: number
+  hw: number
+  hh: number
+}
+
+interface Point {
+  x: number
+  y: number
+}
 
 /** Space (px) left between a card's border and where its line starts. */
 const LINE_GAP = 10

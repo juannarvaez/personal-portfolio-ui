@@ -13,7 +13,8 @@ function renderHome() {
 
 /** Collects every key path in a dictionary, e.g. `home.sections.contact.title`. */
 function keyPaths(obj: object, prefix = ''): string[] {
-  return Object.entries(obj).flatMap(([key, value]) =>
+  const entries: [string, unknown][] = Object.entries(obj)
+  return entries.flatMap(([key, value]) =>
     typeof value === 'object' && value !== null
       ? keyPaths(value, `${prefix}${key}.`)
       : [`${prefix}${key}`],
