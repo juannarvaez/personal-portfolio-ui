@@ -8,7 +8,7 @@ const meta = {
   title: 'Components/Modal',
   component: Modal,
   tags: ['autodocs'],
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', backdrop: 'mist' },
   args: {
     open: true,
     onClose: fn(),
@@ -22,16 +22,6 @@ const meta = {
       </p>
     ),
   },
-  decorators: [
-    (Story) => (
-      <div
-        data-modal-scene
-        className="flex min-h-[32rem] items-center justify-center bg-surface-mist bg-[radial-gradient(35%_55%_at_30%_30%,#9fb8f0,transparent_70%),radial-gradient(30%_50%_at_75%_70%,#c7d5f3,transparent_70%),radial-gradient(25%_40%_at_60%_20%,#f5f0e6,transparent_70%)] p-12"
-      >
-        <Story />
-      </div>
-    ),
-  ],
 } satisfies Meta<typeof Modal>
 
 export default meta

@@ -10,13 +10,7 @@ const meta = {
   argTypes: {
     size: { control: 'inline-radio', options: ['md', 'lg'] },
   },
-  decorators: [
-    (Story) => (
-      <div className="flex min-h-40 items-center justify-center rounded-2xl bg-surface-mist bg-[radial-gradient(35%_55%_at_30%_30%,#9fb8f0,transparent_70%),radial-gradient(30%_50%_at_75%_70%,#c7d5f3,transparent_70%)] p-12">
-        <Story />
-      </div>
-    ),
-  ],
+  parameters: { backdrop: 'mist' },
 } satisfies Meta<typeof Avatar>
 
 export default meta

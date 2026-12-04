@@ -8,14 +8,7 @@ const meta = {
   component: Switch,
   tags: ['autodocs'],
   args: { onCheckedChange: fn(), 'aria-label': 'Toggle' },
-  decorators: [
-    // Glass needs something behind it to refract
-    (Story) => (
-      <div className="flex min-h-48 items-center justify-center rounded-2xl bg-surface-mist bg-[radial-gradient(35%_55%_at_30%_30%,#9fb8f0,transparent_70%),radial-gradient(30%_50%_at_75%_70%,#c7d5f3,transparent_70%),radial-gradient(25%_40%_at_60%_20%,#f5f0e6,transparent_70%)] p-12">
-        <Story />
-      </div>
-    ),
-  ],
+  parameters: { backdrop: 'mist' },
 } satisfies Meta<typeof Switch>
 
 export default meta
