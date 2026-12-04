@@ -17,7 +17,9 @@
     "typecheck": "tsc -b",
     "prepare": "husky",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:run && npm run build",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "test:unit": "vitest run --project=unit",
+    "test:storybook": "vitest run --project=storybook"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",
@@ -37,6 +39,7 @@
     "@rolldown/plugin-babel": "^0.3.2",
     "@storybook/addon-a11y": "^10.6.8",
     "@storybook/addon-docs": "^10.6.8",
+    "@storybook/addon-vitest": "^10.6.10",
     "@storybook/react-vite": "^10.6.8",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
@@ -46,6 +49,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "@vitest/browser-playwright": "5.1.1",
     "@vitest/coverage-v8": "^5.1.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^10.15.0",
@@ -57,6 +61,7 @@
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
     "lint-staged": "^17.6.2",
+    "playwright": "^1.65.2",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "storybook": "^10.6.8",

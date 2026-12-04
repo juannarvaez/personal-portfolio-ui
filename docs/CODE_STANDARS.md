@@ -663,9 +663,11 @@ The target is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA. Every UI chang
   `title: 'Components/<Name>'`, `tags: ['autodocs']`, default `args`, and `fn()` for callbacks.
 - Story names describe the state in PascalCase: `Primary`, `Disabled`, `WithLongText`.
 - Stories MAY use literal English text in `args`, because they do not ship to visitors.
-- Glass components need something behind them to refract. They SHOULD use a shared background
-  decorator from `.storybook/` instead of repeating one in each file.
-- Every story is wrapped in `LocaleProvider`, and a toolbar control switches the language.
+- Glass components need something behind them to refract. They SHOULD pick a shared scene with
+  `parameters: { backdrop: 'mist' | 'dark' | 'photo' }` (`.storybook/decorators.tsx`) instead of
+  writing their own decorator.
+- Every story is wrapped in `LocaleProvider`, and a toolbar control switches the language. A
+  story MAY fix the language with `globals: { locale: 'es' }`.
 
 ## 10. Comments and documentation
 

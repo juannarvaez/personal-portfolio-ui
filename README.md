@@ -17,7 +17,10 @@ cd personal-portfolio-ui
 # 2. Install dependencies (also sets up the Husky hooks)
 npm install
 
-# 3. Start the development server
+# 3. Download the headless Chromium that the Storybook tests run in (once per machine)
+npx playwright install chromium
+
+# 4. Start the development server
 npm run dev
 ```
 
@@ -33,9 +36,12 @@ npm run preview   # serves dist/ at http://localhost:4173
 ### Tests and Storybook
 
 ```bash
-npm run test:run  # runs the tests once
+npm run test:run  # runs every test once: unit tests (jsdom) and stories (Chromium + axe)
 npm run storybook # opens Storybook at http://localhost:6006
 ```
+
+Every story is also an accessibility test: Vitest renders it in Chromium and runs axe, and a
+violation fails the run. Use the toolbar in Storybook to switch the components' language.
 
 ## Scripts
 
@@ -45,7 +51,11 @@ npm run storybook # opens Storybook at http://localhost:6006
 | `npm run build`           | Type-check + production build          |
 | `npm run preview`         | Serves the build locally               |
 | `npm test`                | Vitest in watch mode                   |
-| `npm run test:run`        | Vitest once (CI)                       |
+| `npm run test:run`        | Every test once (unit + stories)       |
+| `npm run test:unit`       | Unit and integration tests (jsdom)     |
+| `npm run test:storybook`  | Stories in Chromium, checked with axe  |
+| `npm run test:coverage`   | Unit tests with a coverage report      |
+| `npm run check`           | Everything to run before a PR          |
 | `npm run storybook`       | Storybook at http://localhost:6006     |
 | `npm run build-storybook` | Static Storybook build                 |
 | `npm run lint`            | ESLint                                 |
