@@ -59,7 +59,7 @@ export function Recommendations() {
     filter: toolbarFilter,
   } = useLiquidGlass<HTMLSpanElement>({ refraction: 30, blur: 10 })
 
-  const changeFilter = (next: RecommendationFilter) => {
+  const handleFilterChange = (next: RecommendationFilter) => {
     setFilter(next)
     setIndex(0)
   }
@@ -134,7 +134,7 @@ export function Recommendations() {
               aria-label={t.filtersLabel}
               className="min-w-0"
               value={filter}
-              onValueChange={changeFilter}
+              onValueChange={handleFilterChange}
               options={recommendationFilters.map((value) => ({
                 value,
                 label: t.filters[value],

@@ -1,5 +1,5 @@
 import { Navigate, type RouteObject } from 'react-router'
-import App from '@/App'
+import { App } from '@/App'
 import { Home } from '@/pages/home'
 import { Recommendations } from '@/pages/recommendations'
 
