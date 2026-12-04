@@ -646,6 +646,9 @@ The target is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA. Every UI chang
   the home page loads, each modal opens, the language switches, recommendations open, and an
   unknown URL goes back home.
 - They live in `e2e/` at the repo root, because they test the whole app, not one module.
+  `npm run test:e2e` builds the app and runs them against `vite preview`.
+- Pages have no stories, so `e2e/a11y.spec.ts` runs axe (`@axe-core/playwright`, WCAG 2.2 AA
+  tags) on each page and on an open modal.
 - Add an end-to-end test only for what jsdom cannot see: real CSS, lazy-loaded routes or the
   build itself. Everything else belongs in unit or integration tests. _Why: end-to-end tests are
   slow and fragile._
@@ -763,5 +766,6 @@ opening a pull request:
 npm run check
 ```
 
-It runs, in order: `typecheck`, `lint`, `format:check`, `test:run` and `build`. The pre-commit
-hook already runs ESLint and Prettier on staged files.
+It runs, in order: `typecheck`, `lint`, `format:check`, `test:run` (unit tests and stories) and
+`test:e2e` (production build plus end-to-end tests). The pre-commit hook already runs ESLint and
+Prettier on staged files.

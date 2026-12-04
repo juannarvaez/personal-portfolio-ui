@@ -33,7 +33,7 @@ const restrictImports = (...patterns) => ({
 const layerFiles = (glob) => ({ files: [glob], ignores: ['**/*.test.{ts,tsx}'] })
 
 export default defineConfig([
-  globalIgnores(['dist', 'storybook-static', 'coverage']),
+  globalIgnores(['dist', 'storybook-static', 'coverage', 'test-results', 'playwright-report']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

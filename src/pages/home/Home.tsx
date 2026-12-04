@@ -39,7 +39,9 @@ export function Home() {
       >
         <span className="absolute top-4 left-4 text-brand">Ing. Juan C. Narváez</span>
         <span className="absolute bottom-4 left-4 text-label">{t.location}</span>
-        <LanguageSwitch className="absolute top-4 right-4" />
+        {/* z-10: the constellation grid below is full width and would otherwise
+          sit on top of the switch and take its clicks */}
+        <LanguageSwitch className="absolute top-4 right-4 z-10" />
         <PageBackground />
 
         <div
