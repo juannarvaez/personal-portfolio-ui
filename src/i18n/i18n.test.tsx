@@ -1,15 +1,8 @@
-import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { createMemoryRouter, RouterProvider } from 'react-router'
-import { routes } from '@/routes'
+import { screen } from '@testing-library/react'
+import { renderApp } from '@/test/render'
 import { detectLocale, LOCALE_STORAGE_KEY } from './config'
 import { en } from './locales/en'
 import { es } from './locales/es'
-
-function renderHome() {
-  const router = createMemoryRouter(routes, { initialEntries: ['/'] })
-  render(<RouterProvider router={router} />)
-}
 
 /** Collects every key path in a dictionary, e.g. `home.sections.contact.title`. */
 function keyPaths(obj: object, prefix = ''): string[] {
@@ -32,8 +25,7 @@ describe('i18n', () => {
   })
 
   it('switches the home copy to Spanish and back', async () => {
-    const user = userEvent.setup()
-    renderHome()
+    const { user } = renderApp()
 
     expect(screen.getByRole('heading', { name: 'I play support. Teams win.' })).toBeInTheDocument()
 
@@ -52,8 +44,7 @@ describe('i18n', () => {
   })
 
   it('restores the stored locale on load', () => {
-    localStorage.setItem(LOCALE_STORAGE_KEY, 'es')
-    renderHome()
+    renderApp({ locale: 'es' })
     expect(screen.getByRole('switch')).toBeChecked()
     expect(
       screen.getByText('Convierto la estrategia de ingeniería en trabajo entregado.'),

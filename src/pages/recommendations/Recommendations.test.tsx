@@ -1,19 +1,9 @@
-import { render, screen, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { createMemoryRouter, RouterProvider } from 'react-router'
-import { LocaleProvider, type Locale } from '@/i18n'
+import { screen, within } from '@testing-library/react'
+import { renderWithProviders, type RenderOptions } from '@/test/render'
 import { Recommendations } from './Recommendations'
 
-function renderPage(locale: Locale = 'en', path = '/recommendations') {
-  const router = createMemoryRouter([{ path: '/recommendations', element: <Recommendations /> }], {
-    initialEntries: [path],
-  })
-  render(
-    <LocaleProvider initialLocale={locale}>
-      <RouterProvider router={router} />
-    </LocaleProvider>,
-  )
-  return router
+function renderPage(options: RenderOptions = {}) {
+  return renderWithProviders(<Recommendations />, { path: '/recommendations', ...options })
 }
 
 function activeSlide() {
@@ -41,15 +31,15 @@ describe('Recommendations page', () => {
   })
 
   it('moves to the next recommendation with the arrow', async () => {
-    renderPage()
-    await userEvent.click(screen.getByRole('button', { name: 'Next recommendation' }))
+    const { user } = renderPage()
+    await user.click(screen.getByRole('button', { name: 'Next recommendation' }))
     expect(within(activeSlide()).getByRole('heading', { name: 'Ari Woods' })).toBeInTheDocument()
   })
 
   it('filters by relationship and starts over', async () => {
-    renderPage()
-    await userEvent.click(screen.getByRole('button', { name: 'Next recommendation' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Clients 2' }))
+    const { user } = renderPage()
+    await user.click(screen.getByRole('button', { name: 'Next recommendation' }))
+    await user.click(screen.getByRole('button', { name: 'Clients 2' }))
 
     expect(
       screen
@@ -60,26 +50,25 @@ describe('Recommendations page', () => {
   })
 
   it('expands the full recommendation', async () => {
-    renderPage()
+    const { user } = renderPage()
     const slide = activeSlide()
     const toggle = within(slide).getByRole('button', { name: 'Read full recommendation' })
     expect(within(slide).queryByText(/I’d gladly work with Juan again/)).toBeNull()
 
-    await userEvent.click(toggle)
+    await user.click(toggle)
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
     expect(within(slide).getByText(/I’d gladly work with Juan again/)).toBeInTheDocument()
   })
 
   it('renders in Spanish', () => {
-    renderPage('es')
+    renderPage({ locale: 'es' })
     expect(
       screen.getByRole('heading', { level: 1, name: 'Lo que dice mi equipo' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Personas que lideré 3' })).toBeInTheDocument()
   })
   it('keeps the filter in the URL', async () => {
-    const user = userEvent.setup()
-    const router = renderPage()
+    const { user, router } = renderPage()
     await user.click(screen.getByRole('button', { name: 'People I led 3' }))
     expect(router.state.location.search).toBe('?filter=led-by-me')
 
@@ -88,7 +77,7 @@ describe('Recommendations page', () => {
   })
 
   it('restores the filter from a shared link', () => {
-    renderPage('en', '/recommendations?filter=clients')
+    renderPage({ path: '/recommendations?filter=clients' })
     expect(screen.getByRole('button', { name: 'Clients 2' })).toHaveAttribute(
       'aria-pressed',
       'true',
@@ -97,7 +86,7 @@ describe('Recommendations page', () => {
   })
 
   it('falls back to all recommendations for an unknown filter', () => {
-    renderPage('en', '/recommendations?filter=nope')
+    renderPage({ path: '/recommendations?filter=nope' })
     expect(screen.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'true')
   })
 })

@@ -9,20 +9,22 @@ describe('Button', () => {
   })
 
   it('calls onClick when clicked', async () => {
+    const user = userEvent.setup()
     const onClick = vi.fn()
     render(<Button onClick={onClick}>Click me</Button>)
-    await userEvent.click(screen.getByRole('button'))
+    await user.click(screen.getByRole('button'))
     expect(onClick).toHaveBeenCalledOnce()
   })
 
   it('does not call onClick when disabled', async () => {
+    const user = userEvent.setup()
     const onClick = vi.fn()
     render(
       <Button onClick={onClick} disabled>
         Click me
       </Button>,
     )
-    await userEvent.click(screen.getByRole('button'))
+    await user.click(screen.getByRole('button'))
     expect(onClick).not.toHaveBeenCalled()
   })
 })
