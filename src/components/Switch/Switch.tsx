@@ -59,7 +59,6 @@ const trackClasses = [
 const paneClasses = [
   'pointer-events-none absolute inset-0 -z-10 rounded-[inherit]',
   'transition-[background-color] duration-300 ease-out',
-  'supports-[not(backdrop-filter:blur(0))]:bg-glass-panel',
 ].join(' ')
 
 /**

@@ -8,7 +8,7 @@
  */
 export const controlGlassClasses = [
   'relative isolate overflow-hidden glass-rim',
-  'bg-glass-control text-text-primary supports-[not(backdrop-filter:blur(0))]:bg-surface-mist',
+  'bg-glass-control text-text-primary',
   'shadow-[inset_0_0_16px_rgb(255_255_255/0.14),inset_0_1px_1px_rgb(255_255_255/0.3),0_8px_24px_-10px_rgb(0_0_0/0.35)]',
 ].join(' ')
 

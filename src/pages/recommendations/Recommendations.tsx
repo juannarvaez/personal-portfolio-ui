@@ -111,7 +111,7 @@ export function Recommendations() {
               ref={toolbarRef}
               aria-hidden="true"
               style={toolbarStyle}
-              className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-glass-control supports-[not(backdrop-filter:blur(0))]:bg-surface-mist"
+              className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-glass-control"
             >
               {toolbarFilter}
             </span>

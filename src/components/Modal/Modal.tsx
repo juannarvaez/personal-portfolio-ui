@@ -127,7 +127,7 @@ export function Modal({
           ref={glassRef}
           aria-hidden="true"
           style={glassStyle}
-          className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-glass-panel supports-[not(backdrop-filter:blur(0))]:bg-surface-mist"
+          className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-glass-panel"
         >
           {glassFilter}
         </span>

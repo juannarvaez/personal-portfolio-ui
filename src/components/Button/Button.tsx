@@ -38,10 +38,9 @@ const glassClasses = [
 
 const variantClasses: Record<Variant, string> = {
   // Clear glass
-  primary:
-    'bg-white/[0.06] hover:bg-white/[0.12] supports-[not(backdrop-filter:blur(0))]:bg-brand-navy/80',
+  primary: 'bg-white/[0.06] hover:bg-white/[0.12] solid-glass:bg-brand-navy/80',
   // Smoked glass
-  secondary: 'bg-black/20 hover:bg-black/30 supports-[not(backdrop-filter:blur(0))]:bg-brand-navy',
+  secondary: 'bg-black/20 hover:bg-black/30 solid-glass:bg-brand-navy',
 }
 
 export function Button({
