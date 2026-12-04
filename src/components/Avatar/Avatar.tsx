@@ -21,7 +21,7 @@ function initials(name: string) {
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
-    .map((word) => word[0].toUpperCase())
+    .map((word) => word.charAt(0).toUpperCase())
     .join('')
 }
 
@@ -36,7 +36,7 @@ function initials(name: string) {
 export function Avatar({ name, src, size = 'md', className = '', ...props }: AvatarProps) {
   // Remember which URL failed, so a new `src` gets a fresh attempt
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
-  const showPhoto = Boolean(src) && src !== failedSrc
+  const photo = src && src !== failedSrc ? src : null
 
   return (
     <span
@@ -50,14 +50,14 @@ export function Avatar({ name, src, size = 'md', className = '', ...props }: Ava
       ].join(' ')}
       {...props}
     >
-      {showPhoto ? (
+      {photo ? (
         <img
-          src={src!}
+          src={photo}
           alt=""
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          onError={() => setFailedSrc(src!)}
+          onError={() => setFailedSrc(photo)}
           className="size-full object-cover"
         />
       ) : (

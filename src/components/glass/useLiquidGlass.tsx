@@ -38,7 +38,11 @@ function displacementMap(w: number, h: number, radius: number) {
   return `data:image/svg+xml,${encodeURIComponent(svg)}`
 }
 
-type Box = { w: number; h: number; r: number }
+interface Box {
+  w: number
+  h: number
+  r: number
+}
 
 /**
  * Liquid glass backdrop: blur + lens-like refraction at the edges.
@@ -49,7 +53,6 @@ export function useLiquidGlass<T extends HTMLElement>({ refraction, blur }: Liqu
   const ref = useRef<T>(null)
   const [box, setBox] = useState<Box | null>(null)
   const filterId = `glass-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
-  console.log('useId', useId())
   const refracts = supportsSvgBackdrop && refraction > 0
 
   // The map is drawn in pixels, so it is rebuilt whenever the element resizes.
@@ -70,7 +73,6 @@ export function useLiquidGlass<T extends HTMLElement>({ refraction, blur }: Liqu
   const backdrop = `${lens ? `url(#${filterId}) ` : ''}blur(${blur}px) saturate(1.5) brightness(1.1)`
   const style: CSSProperties = { backdropFilter: backdrop, WebkitBackdropFilter: backdrop }
 
-  console.log('filterId', filterId)
   const filter = lens ? (
     <svg aria-hidden="true" width="0" height="0" className="absolute">
       <filter

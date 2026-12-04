@@ -14,14 +14,17 @@ function renderPage(locale: Locale = 'en') {
   )
 }
 
-const activeSlide = () =>
-  screen
+function activeSlide() {
+  const slide = screen
     .getAllByRole('group', { hidden: true })
     .find(
-      (slide) =>
-        slide.getAttribute('aria-roledescription') === 'slide' &&
-        slide.getAttribute('aria-hidden') === 'false',
-    )!
+      (group) =>
+        group.getAttribute('aria-roledescription') === 'slide' &&
+        group.getAttribute('aria-hidden') === 'false',
+    )
+  if (!slide) throw new Error('Expected an active slide')
+  return slide
+}
 
 describe('Recommendations page', () => {
   it('starts on the newest recommendation', () => {

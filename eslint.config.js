@@ -38,13 +38,24 @@ export default defineConfig([
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
-      tseslint.configs.recommended,
+      // TypeScript rules from docs/CODE_STANDARS.md, section 3
+      tseslint.configs.strict,
+      tseslint.configs.recommendedTypeChecked,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
     languageOptions: {
       ecmaVersion: 2023,
       globals: globals.browser,
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
+      // No debug output (section 10). Warnings and errors are real diagnostics.
+      'no-console': ['error', { allow: ['warn', 'error'] }],
     },
   },
   {
