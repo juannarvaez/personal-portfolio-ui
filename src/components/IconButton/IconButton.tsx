@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes } from 'react'
 import { controlGlassClasses, controlInteractionClasses, useLiquidGlass } from '@/components/glass'
+import { cn } from '@/utils/cn'
 
 export interface IconButtonProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
@@ -35,7 +36,12 @@ export function IconButton({
       type={type}
       aria-label={label}
       title={label}
-      className={`${controlGlassClasses} ${controlInteractionClasses} inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-xl ${className}`}
+      className={cn(
+        controlGlassClasses,
+        controlInteractionClasses,
+        'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-xl',
+        className,
+      )}
       style={{ ...glassStyle, ...style }}
       {...props}
     >

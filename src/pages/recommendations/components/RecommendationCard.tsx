@@ -52,7 +52,7 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
           <h2 className="text-lead font-semibold text-text-primary">{recommendation.name}</h2>
           <p className="text-small text-text-primary">{shortRole(copy.role)}</p>
         </div>
-        <p className="text- text-label text-text-secondary">
+        <p className="text-label text-text-secondary">
           {[t.relationships[recommendation.relationship]]}
         </p>
         {/* <Badge items={[t.relationships[recommendation.relationship]]} className="justify-start" /> */}

@@ -6,6 +6,7 @@ import {
   thumbGlideClasses,
   useLiquidGlass,
 } from '@/components/glass'
+import { cn } from '@/utils/cn'
 
 export interface SwitchLabels {
   /** Text of the left option, selected when the switch is off. */
@@ -129,7 +130,7 @@ export function Switch({
       type="button"
       role="switch"
       aria-checked={isOn}
-      className={`${trackClasses} ${layout} ${className}`}
+      className={cn(trackClasses, layout, className)}
       style={style}
       onClick={handleClick}
       {...props}
@@ -137,7 +138,7 @@ export function Switch({
       <span
         ref={paneRef}
         aria-hidden="true"
-        className={`${paneClasses} ${paneTint}`}
+        className={cn(paneClasses, paneTint)}
         style={paneStyle}
       >
         {paneFilter}
@@ -145,7 +146,7 @@ export function Switch({
       <span
         ref={thumbRef}
         aria-hidden="true"
-        className={`${thumbClasses} ${thumbLayout}`}
+        className={cn(thumbClasses, thumbLayout)}
         style={labels ? thumbStyle : undefined}
       >
         {labels && thumbFilter}
@@ -163,12 +164,12 @@ export function Switch({
 function SwitchLabel({ active, children }: { active: boolean; children: string }) {
   return (
     <span
-      className={[
+      className={cn(
         'relative z-10 flex min-w-12 items-center justify-center px-3 text-control uppercase',
         'transition-colors duration-300',
         // Pressed: thumb turns clear, so the selected label switches to ink
-        active ? `${onThumbTextClasses} group-active:text-text-primary` : 'text-text-secondary',
-      ].join(' ')}
+        active ? [onThumbTextClasses, 'group-active:text-text-primary'] : 'text-text-secondary',
+      )}
     >
       {children}
     </span>

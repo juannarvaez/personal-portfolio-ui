@@ -6,6 +6,7 @@ import {
   thumbGlideClasses,
   useLiquidGlass,
 } from '@/components/glass'
+import { cn } from '@/utils/cn'
 
 export interface SegmentedOption<T extends string> {
   value: T
@@ -91,13 +92,21 @@ export function SegmentedControl<T extends string>({
       role="group"
       // The padding (cancelled by the negative margin) leaves room for the thumb's
       // press stretch, which the sideways scroll would otherwise clip
-      className={`group/segmented relative isolate -m-1 flex [scrollbar-width:none] items-center gap-1 overflow-x-auto p-1 ${className}`}
+      className={cn(
+        'group/segmented relative isolate -m-1 flex [scrollbar-width:none] items-center gap-1 overflow-x-auto p-1',
+        className,
+      )}
       {...props}
     >
       <span
         ref={thumbRef}
         aria-hidden="true"
-        className={`top-0 left-0 ${thumbGlideClasses} ${blueGlassThumbClasses} ${thumbPressedClasses}`}
+        className={cn(
+          'top-0 left-0',
+          thumbGlideClasses,
+          blueGlassThumbClasses,
+          thumbPressedClasses,
+        )}
         style={thumbStyle}
       >
         {thumbFilter}
@@ -111,22 +120,27 @@ export function SegmentedControl<T extends string>({
             type="button"
             aria-pressed={selected}
             onClick={() => onValueChange(option.value)}
-            className={[
+            className={cn(
               'relative flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-button whitespace-nowrap',
               'transition-[background-color,color] duration-300 ease-out',
               'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
               // Pressed: the thumb turns clear, so the selected label switches to ink
               selected
-                ? `${onThumbTextClasses} active:text-text-primary`
+                ? [onThumbTextClasses, 'active:text-text-primary']
                 : 'text-text-primary hover:bg-glass-control',
-            ].join(' ')}
+            )}
           >
             {option.label}
             {/* Keeps the accessible name "Peers 4", not "Peers4"; flex gap handles the visual space */}
             {option.count !== undefined && ' '}
             {option.count !== undefined && (
               <span
-                className={`text-label transition-colors duration-300 ${selected ? 'text-text-on-accent/80 group-has-[[aria-pressed=true]:active]/segmented:text-text-secondary' : 'text-text-muted'}`}
+                className={cn(
+                  'text-label transition-colors duration-300',
+                  selected
+                    ? 'text-text-on-accent/80 group-has-[[aria-pressed=true]:active]/segmented:text-text-secondary'
+                    : 'text-text-muted',
+                )}
               >
                 {option.count}
               </span>

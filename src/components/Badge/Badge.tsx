@@ -1,4 +1,5 @@
 import { Fragment, type HTMLAttributes } from 'react'
+import { cn } from '@/utils/cn'
 
 export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   /**
@@ -27,7 +28,7 @@ const badgeClasses = [
 
 export function Badge({ items, className = '', ...props }: BadgeProps) {
   return (
-    <span className={`${badgeClasses} ${className}`} {...props}>
+    <span className={cn(badgeClasses, className)} {...props}>
       {items.map((item, i) => (
         <Fragment key={`${i}-${item}`}>
           {i > 0 && <span aria-hidden="true">·</span>}

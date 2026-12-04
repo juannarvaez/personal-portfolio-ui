@@ -13,6 +13,7 @@ import { DecisionLogModal } from './components/DecisionLogModal'
 import { sectionPreviews, type HomeModalId } from './constants/home.constants'
 import { useConstellationLines } from './hooks/useConstellationLines'
 import { useI18n } from '@/i18n'
+import { cn } from '@/utils/cn'
 
 /** Focus ring shared by the interactive card wrappers (link or button). */
 const cardTriggerClasses =
@@ -33,11 +34,11 @@ export function Home() {
         data-modal-scene
         className="relative isolate flex min-h-screen w-full items-center justify-center overflow-hidden"
       >
-        <span className="absolute! top-4 left-4 text-brand">Ing. Juan C. Narváez</span>
-        <span className="absolute! bottom-4 left-4 text-label">
+        <span className="absolute top-4 left-4 text-brand">Ing. Juan C. Narváez</span>
+        <span className="absolute bottom-4 left-4 text-label">
           Cali, Colombia · UTC-5 · Remote on US time zones
         </span>
-        <LanguageSwitch className="absolute! top-4 right-4" />
+        <LanguageSwitch className="absolute top-4 right-4" />
         <PageBackground />
 
         <div
@@ -118,7 +119,7 @@ export function Home() {
                 ref={(el) => {
                   cardRefs.current[i] = el
                 }}
-                className={`relative w-full max-w-64 ${preview.placement}`}
+                className={cn('relative w-full max-w-64', preview.placement)}
               >
                 {preview.to ? (
                   <Link to={preview.to} className={cardTriggerClasses}>

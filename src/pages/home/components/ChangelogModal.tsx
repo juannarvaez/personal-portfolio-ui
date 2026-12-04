@@ -3,6 +3,7 @@ import { Modal } from '@/components/Modal'
 import { SegmentedControl } from '@/components/SegmentedControl'
 import { useI18n } from '@/i18n'
 import { formatMonthYear } from '@/utils/formatDate'
+import { cn } from '@/utils/cn'
 import { releases } from '../constants/changelog.constants'
 import { positions } from '../constants/experience.constants'
 
@@ -58,11 +59,14 @@ export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
         shadows from being clipped by the scroll area */}
       <div className="-mx-2 -mb-2 min-h-0 overflow-y-auto overscroll-contain px-2 pb-2">
         {view === 'changelog' ? (
-          <ol aria-label={t.views.changelog} className={`${plateClasses} px-6 py-2`}>
+          <ol aria-label={t.views.changelog} className={cn(plateClasses, 'px-6 py-2')}>
             {releases.map(({ id, version, organizations, year }) => (
               <li
                 key={id}
-                className={`${rowClasses} grid grid-cols-[6rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 md:grid-cols-[7rem_minmax(0,14rem)_minmax(0,1fr)_auto]`}
+                className={cn(
+                  rowClasses,
+                  'grid grid-cols-[6rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 md:grid-cols-[7rem_minmax(0,14rem)_minmax(0,1fr)_auto]',
+                )}
               >
                 <span className="text-label text-accent">{version}</span>
                 <h3 className="text-h4 text-text-primary">{t.releases[id]}</h3>
@@ -79,7 +83,7 @@ export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
         ) : (
           <ol aria-label={t.views.experience} className="flex flex-col gap-4">
             {positions.map(({ id, company, client, start, end, location }) => (
-              <li key={id} className={`${plateClasses} flex gap-4 p-5 md:p-6`}>
+              <li key={id} className={cn(plateClasses, 'flex gap-4 p-5 md:p-6')}>
                 {/* Company mark: its initial on an accent tile. The name is right next to it */}
                 <span
                   aria-hidden="true"
