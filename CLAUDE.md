@@ -14,8 +14,5 @@ Code, comments, JSDoc and docs are written in English, even when the conversatio
 
 - `npm run dev`: start the dev server.
 - `npm run storybook`: start Storybook.
-- Before opening a pull request, run every check (see section 11 of the standards):
-
-  ```bash
-  npm run typecheck && npm run lint && npm run format:check && npm run test:run && npm run build
-  ```
+- `npm run check`: run every check (types, lint, format, tests, build). Run it before opening a
+  pull request (see section 11 of the standards).
