@@ -10,7 +10,7 @@ import { ChangelogModal } from './components/ChangelogModal'
 import { ContactModal } from './components/ContactModal'
 import { HowIPlaySupportModal } from './components/HowIPlaySupportModal'
 import { DecisionLogModal } from './components/DecisionLogModal'
-import { sectionPreviews, type HomeModalId } from './contants/home.constants'
+import { sectionPreviews, type HomeModalId } from './constants/home.constants'
 import { useConstellationLines } from './hooks/useConstellationLines'
 import { useI18n } from '@/i18n'
 
@@ -24,7 +24,7 @@ export function Home() {
   // One random float phase per card, fixed for the lifetime of the page
   const [floatSeeds] = useState(() => sectionPreviews.map(() => floatSeed()))
   const [openModal, setOpenModal] = useState<HomeModalId | null>(null)
-  const closeModal = () => setOpenModal(null)
+  const handleModalClose = () => setOpenModal(null)
 
   return (
     <>
@@ -142,10 +142,10 @@ export function Home() {
         </div>
       </div>
 
-      <DecisionLogModal open={openModal === 'decisionLog'} onClose={closeModal} />
-      <ChangelogModal open={openModal === 'changelog'} onClose={closeModal} />
-      <HowIPlaySupportModal open={openModal === 'howIPlaySupport'} onClose={closeModal} />
-      <ContactModal open={openModal === 'contact'} onClose={closeModal} />
+      <DecisionLogModal open={openModal === 'decisionLog'} onClose={handleModalClose} />
+      <ChangelogModal open={openModal === 'changelog'} onClose={handleModalClose} />
+      <HowIPlaySupportModal open={openModal === 'howIPlaySupport'} onClose={handleModalClose} />
+      <ContactModal open={openModal === 'contact'} onClose={handleModalClose} />
     </>
   )
 }

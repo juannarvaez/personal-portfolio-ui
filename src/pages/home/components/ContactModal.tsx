@@ -1,6 +1,6 @@
 import { Modal } from '@/components/Modal'
 import { useI18n } from '@/i18n'
-import { CONTACT_EMAIL, LINKEDIN_URL } from '../contants/contact.constants'
+import { CONTACT_EMAIL, LINKEDIN_URL } from '../constants/contact.constants'
 
 export interface ContactModalProps {
   open: boolean

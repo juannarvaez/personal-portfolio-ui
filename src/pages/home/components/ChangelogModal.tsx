@@ -3,8 +3,8 @@ import { Modal } from '@/components/Modal'
 import { SegmentedControl } from '@/components/SegmentedControl'
 import { useI18n } from '@/i18n'
 import { formatMonthYear } from '@/utils/formatDate'
-import { releases } from '../contants/changelog.constants'
-import { positions } from '../contants/experience.constants'
+import { releases } from '../constants/changelog.constants'
+import { positions } from '../constants/experience.constants'
 
 export interface ChangelogModalProps {
   open: boolean

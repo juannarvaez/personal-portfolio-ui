@@ -1,6 +1,6 @@
 import { Modal } from '@/components/Modal'
 import { useI18n } from '@/i18n'
-import { decisions } from '../contants/decisionLog.constants'
+import { decisions } from '../constants/decisionLog.constants'
 
 export interface DecisionLogModalProps {
   open: boolean
