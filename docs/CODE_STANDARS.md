@@ -716,7 +716,8 @@ What becomes easier or harder.
   request title MUST follow the commit format below, because it becomes the commit on `main`.
 - A pull request SHOULD cover one concern. Unrelated cleanup goes in its own pull request.
 - The description says what changed and why, includes screenshots for UI changes, confirms the
-  manual accessibility checks (section 7), and links any ADR.
+  manual accessibility checks (section 7), and links any ADR. The pull request template
+  (`.github/pull_request_template.md`) lists these items.
 
 ### Commit messages
 
@@ -733,7 +734,11 @@ docs(standards): add the testing section
 
 - **Types:** `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `style`, `chore`, `ci`, `build`.
 - **Scope:** the module or area changed: `home`, `button`, `i18n`, `standards`, `deps`.
-- **Description:** imperative mood, lowercase, no period at the end, 72 characters at most.
+- **Description:** imperative mood, lowercase, no period at the end.
+- The whole first line MUST be 72 characters at most.
+
+The rules live in `commitlint.config.js`. The squash commit is created on GitHub, where the hook
+does not run, so the pull request title MUST follow them too.
 
 ### Checks before a pull request
 
@@ -741,7 +746,8 @@ CI is not set up yet and will be defined later. Until then, run every check loca
 opening a pull request:
 
 ```bash
-npm run typecheck && npm run lint && npm run format:check && npm run test:run && npm run build
+npm run check
 ```
 
-The pre-commit hook already runs ESLint and Prettier on staged files.
+It runs, in order: `typecheck`, `lint`, `format:check`, `test:run` and `build`. The pre-commit
+hook already runs ESLint and Prettier on staged files.
