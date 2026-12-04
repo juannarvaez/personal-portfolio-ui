@@ -1,5 +1,6 @@
 import { Modal } from '@/components/Modal'
 import { useI18n } from '@/i18n'
+import { cn } from '@/utils/cn'
 import { CONTACT_EMAIL, LINKEDIN_URL } from '../constants/contact.constants'
 
 export interface ContactModalProps {
@@ -37,7 +38,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             href={LINKEDIN_URL}
             target="_blank"
             rel="noreferrer"
-            className={`${actionClasses} bg-accent text-text-on-accent hover:bg-accent-bright`}
+            className={cn(actionClasses, 'bg-accent text-text-on-accent hover:bg-accent-bright')}
           >
             LinkedIn
             <span className="sr-only">{t.opensInNewTab}</span>
@@ -45,7 +46,10 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             aria-label={`${t.emailLabel}: ${CONTACT_EMAIL}`}
-            className={`${actionClasses} border border-border-control text-text-primary hover:bg-white/50`}
+            className={cn(
+              actionClasses,
+              'border border-border-control text-text-primary hover:bg-white/50',
+            )}
           >
             {CONTACT_EMAIL}
           </a>

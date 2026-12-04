@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes } from 'react'
 import { useLiquidGlass } from '@/components/glass'
+import { cn } from '@/utils/cn'
 
 type Variant = 'primary' | 'secondary'
 
@@ -66,7 +67,7 @@ export function Button({
     <button
       ref={ref}
       type={type}
-      className={`${glassClasses} ${variantClasses[variant]} ${className}`}
+      className={cn(glassClasses, variantClasses[variant], className)}
       style={{ ...glassStyle, ...style }}
       {...props}
     >

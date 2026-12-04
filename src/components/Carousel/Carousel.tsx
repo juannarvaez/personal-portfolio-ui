@@ -7,6 +7,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react'
+import { cn } from '@/utils/cn'
 
 export interface CarouselProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
   /** Index of the slide in focus. The carousel is controlled: render the controls yourself. */
@@ -86,7 +87,7 @@ export function Carousel({
   return (
     <section
       aria-roledescription="carousel"
-      className={`relative ${className}`}
+      className={cn('relative', className)}
       onKeyDown={handleKeyDown}
       {...props}
     >
@@ -117,16 +118,14 @@ export function Carousel({
               aria-roledescription="slide"
               aria-label={slideLabel(i, total)}
               aria-hidden={!isActive}
-              className={[
+              className={cn(
                 'w-(--slide-w) shrink-0 origin-left',
                 'transition-[scale,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
                 isActive && 'opacity-100',
                 // i < index && 'scale-90',
                 i > index && 'scale-75',
                 isNext && 'cursor-pointer',
-              ]
-                .filter(Boolean)
-                .join(' ')}
+              )}
               onClick={isNext ? () => goTo(i) : undefined}
             >
               <div inert={!isActive}>{slide}</div>

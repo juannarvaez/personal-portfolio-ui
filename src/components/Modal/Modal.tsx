@@ -9,6 +9,7 @@ import {
 import { useLiquidGlass } from '@/components/glass'
 import { IconButton } from '@/components/IconButton'
 import { CloseIcon } from '@/components/icons'
+import { cn } from '@/utils/cn'
 
 export interface ModalProps {
   /** Whether the modal is shown. The parent owns this state. */
@@ -116,7 +117,11 @@ export function Modal({
       ].join(' ')}
     >
       <div
-        className={`glass-rim relative isolate flex max-h-[calc(100dvh-2rem)] w-[min(56rem,calc(100vw-2rem))] flex-col rounded-4xl shadow-[inset_0_0_40px_rgb(255_255_255/0.2),inset_0_1px_1px_rgb(255_255_255/0.5),0_32px_64px_-24px_rgb(0_0_0/0.35)] ${className}`}
+        className={cn(
+          'glass-rim relative isolate flex max-h-[calc(100dvh-2rem)] w-[min(56rem,calc(100vw-2rem))] flex-col rounded-4xl',
+          'shadow-[inset_0_0_40px_rgb(255_255_255/0.2),inset_0_1px_1px_rgb(255_255_255/0.5),0_32px_64px_-24px_rgb(0_0_0/0.35)]',
+          className,
+        )}
       >
         <span
           ref={glassRef}
@@ -130,7 +135,7 @@ export function Modal({
         <IconButton
           label={closeLabel}
           onClick={onClose}
-          className="absolute! top-6 right-6 z-10 md:top-8 md:right-8"
+          className="absolute top-6 right-6 z-10 md:top-8 md:right-8"
         >
           <CloseIcon />
         </IconButton>

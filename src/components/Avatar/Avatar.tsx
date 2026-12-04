@@ -1,4 +1,5 @@
 import { useState, type HTMLAttributes } from 'react'
+import { cn } from '@/utils/cn'
 
 type Size = 'md' | 'lg'
 
@@ -41,13 +42,13 @@ export function Avatar({ name, src, size = 'md', className = '', ...props }: Ava
   return (
     <span
       aria-hidden="true"
-      className={[
+      className={cn(
         'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full select-none',
         'bg-accent font-display text-text-on-accent',
         'shadow-[0_8px_24px_-8px_rgb(0_0_0/0.35)]',
         sizeClasses[size],
         className,
-      ].join(' ')}
+      )}
       {...props}
     >
       {photo ? (

@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from 'react'
 import { useLiquidGlass } from '@/components/glass'
+import { cn } from '@/utils/cn'
 
 type Variant = 'clear' | 'smoked' | 'frosted'
 
@@ -51,7 +52,7 @@ export function Card({
   return (
     <div
       ref={ref}
-      className={`${glassClasses} ${variantClasses[variant]} ${className}`}
+      className={cn(glassClasses, variantClasses[variant], className)}
       style={{ ...glassStyle, ...style }}
       {...props}
     >

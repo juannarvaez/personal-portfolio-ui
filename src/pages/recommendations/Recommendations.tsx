@@ -8,6 +8,7 @@ import { LanguageSwitch } from '@/components/LanguageSwitch'
 import { PageBackground } from '@/components/PageBackground'
 import { SegmentedControl } from '@/components/SegmentedControl'
 import { useI18n } from '@/i18n'
+import { cn } from '@/utils/cn'
 import { RecommendationCard } from './components/RecommendationCard'
 import {
   filterRecommendations,
@@ -76,7 +77,11 @@ export function Recommendations() {
             ref={backRef}
             to="/"
             style={backStyle}
-            className={`${controlGlassClasses} ${controlInteractionClasses} inline-flex h-11 items-center gap-2 justify-self-start rounded-full px-3.5 text-button sm:px-4`}
+            className={cn(
+              controlGlassClasses,
+              controlInteractionClasses,
+              'inline-flex h-11 items-center gap-2 justify-self-start rounded-full px-3.5 text-button sm:px-4',
+            )}
           >
             {backFilter}
             <ArrowLeftIcon className="text-lg" />
