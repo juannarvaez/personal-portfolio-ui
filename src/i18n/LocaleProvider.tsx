@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { LocaleContext, type LocaleContextValue } from './LocaleContext'
 import { detectLocale, LOCALE_STORAGE_KEY, messages, type Locale } from './config'
 
@@ -24,10 +24,8 @@ export function LocaleProvider({ children, initialLocale }: LocaleProviderProps)
     }
   }, [locale])
 
-  const value = useMemo<LocaleContextValue>(
-    () => ({ locale, setLocale, dictionary: messages[locale] }),
-    [locale],
-  )
+  // React Compiler keeps this object stable until `locale` changes
+  const value: LocaleContextValue = { locale, setLocale, dictionary: messages[locale] }
 
   return <LocaleContext value={value}>{children}</LocaleContext>
 }

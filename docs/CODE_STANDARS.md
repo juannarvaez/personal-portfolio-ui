@@ -385,9 +385,11 @@ time, it memoizes components, hooks, values, functions and JSX.
   optimization. When correctness depends on a stable reference, the code must say so explicitly._
 - Components and hooks MUST follow the [Rules of React](https://react.dev/reference/rules): render
   is pure, props and state are never mutated, and refs are not read during render. Errors from
-  `eslint-plugin-react-hooks` MUST be fixed, not disabled. _Why: the compiler silently skips any
-  component that breaks these rules, so the component loses its optimization with no visible
-  error. The lint rules are the only warning._
+  `eslint-plugin-react-hooks` MUST be fixed, not disabled. _Why: by default, the compiler
+  silently skips any component it cannot compile, and the component loses its optimization._
+- The build fails when the compiler cannot compile a component (`panicThreshold: 'all_errors'` in
+  `vite.config.ts`). ESLint catches most of these cases first, but not all: for example, an inline
+  function as a default prop value (`format = (v) => …`). Move such functions to module level.
 - The `"use no memo"` directive MAY be used only while debugging, to check whether a bug comes from
   the compiler. If it has to stay (for example, for an incompatible library), it MUST have a
   comment with the reason.
@@ -683,7 +685,7 @@ The target is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA. Every UI chang
   ADR replaces it and marks the old one as superseded.
 
 ```md
-# 3. Use React Compiler
+# 2. Use React Compiler
 
 Date: 2026-12-02 · Status: Accepted
 
