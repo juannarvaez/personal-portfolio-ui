@@ -40,7 +40,10 @@ describe('i18n', () => {
     expect(
       screen.getByRole('heading', { name: 'Juego de soporte. El equipo gana.' }),
     ).toBeInTheDocument()
-    expect(screen.getByText(es.home.sections.contact.title)).toBeInTheDocument()
+    // The contact section card (h3), not the contact modal title that shares its copy
+    expect(
+      screen.getByRole('heading', { level: 3, name: es.home.sections.contact.title }),
+    ).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('es')
     expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('es')
 

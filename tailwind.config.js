@@ -130,6 +130,11 @@ export default {
           '50%': { transform: 'translate(0, -12px)' },
           '75%': { transform: 'translate(-6px, -8px)' },
         },
+        // Modal entrance: rises 4% of its height and grows from 94%
+        'modal-pop': {
+          from: { opacity: '0', transform: 'translateY(4%) scale(0.94)' },
+          to: { opacity: '1', transform: 'none' },
+        },
       },
       animation: {
         // → animate-float / animate-float-slow
@@ -138,6 +143,8 @@ export default {
         // the animation start already in progress. See src/utils/floatSeed.ts
         float: 'float 6s ease-in-out calc(var(--float-seed, 0) * -6s) infinite',
         'float-slow': 'float 9s ease-in-out calc(var(--float-seed, 0) * -9s) infinite',
+        // → animate-modal-pop · springy ease that overshoots slightly before settling
+        'modal-pop': 'modal-pop 0.45s cubic-bezier(0.3, 1.35, 0.6, 1)',
       },
     },
   },

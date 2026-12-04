@@ -1,5 +1,11 @@
 import { useState, type ButtonHTMLAttributes, type MouseEvent } from 'react'
-import { useLiquidGlass } from '@/components/glass/useLiquidGlass'
+import {
+  blueGlassThumbClasses,
+  onThumbTextClasses,
+  THUMB_LENS,
+  thumbGlideClasses,
+  useLiquidGlass,
+} from '@/components/glass'
 
 export interface SwitchLabels {
   /** Text of the left option, selected when the switch is off. */
@@ -61,26 +67,11 @@ const paneClasses = [
  * through.
  */
 const thumbClasses = [
-  'pointer-events-none absolute rounded-full',
-  'transition-[translate,scale,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]',
+  thumbGlideClasses,
   'group-active:scale-x-[1.18] group-active:scale-y-[1.12]',
   'group-active:bg-white/25',
   'group-active:shadow-[inset_0_0_8px_rgb(255_255_255/0.6),inset_0_1px_1px_rgb(255_255_255/0.9),0_4px_12px_rgb(0_0_0/0.15)]',
-  'motion-reduce:transition-none motion-reduce:group-active:scale-100',
-].join(' ')
-
-/**
- * Blue liquid glass thumb for the labeled pill, built with the Card recipe:
- * real backdrop blur + refraction (useLiquidGlass), a translucent accent tint
- * instead of Card's smoked black, inner glow, gradient rim, floating shadow and
- * the soft specular bloom in the top-left corner.
- */
-const blueGlassThumbClasses = [
-  'isolate overflow-hidden glass-rim',
-  'bg-accent/50 supports-[not(backdrop-filter:blur(0))]:bg-accent',
-  'shadow-[inset_0_0_14px_rgb(255_255_255/0.1),inset_0_1px_1px_rgb(255_255_255/0.3),0_8px_16px_-6px_rgb(0_0_0/0.4)]',
-  'before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit]',
-  'before:bg-[radial-gradient(90%_70%_at_10%_0%,rgb(255_255_255/0.16),transparent_60%)]',
+  'motion-reduce:group-active:scale-100',
 ].join(' ')
 
 /** Opaque white thumb of the plain iOS toggle. */
@@ -107,12 +98,15 @@ export function Switch({
     style: paneStyle,
     filter: paneFilter,
   } = useLiquidGlass<HTMLSpanElement>({ refraction, blur })
-  // Same lens as the home Cards (strong refraction, light blur), scaled to the small thumb
+  // The plain toggle's thumb is opaque white, so it skips the refraction
   const {
     ref: thumbRef,
     style: thumbStyle,
     filter: thumbFilter,
-  } = useLiquidGlass<HTMLSpanElement>({ refraction: labels ? 30 : 0, blur: 4 })
+  } = useLiquidGlass<HTMLSpanElement>({
+    ...THUMB_LENS,
+    refraction: labels ? THUMB_LENS.refraction : 0,
+  })
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     onClick?.(event)
@@ -171,11 +165,9 @@ function SwitchLabel({ active, children }: { active: boolean; children: string }
     <span
       className={[
         'relative z-10 flex min-w-12 items-center justify-center px-3 text-control uppercase',
-        // Same lift as Card text, keeps the cream label legible on the translucent thumb
-        active && '[text-shadow:0_1px_2px_rgb(0_0_0/0.2)]',
         'transition-colors duration-300',
         // Pressed: thumb turns clear, so the selected label switches to ink
-        active ? 'text-text-on-accent group-active:text-text-primary' : 'text-text-secondary',
+        active ? `${onThumbTextClasses} group-active:text-text-primary` : 'text-text-secondary',
       ].join(' ')}
     >
       {children}

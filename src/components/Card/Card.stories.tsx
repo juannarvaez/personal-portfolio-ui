@@ -26,7 +26,7 @@ const meta = {
     ),
   ],
   argTypes: {
-    variant: { control: 'inline-radio', options: ['clear', 'smoked'] },
+    variant: { control: 'inline-radio', options: ['clear', 'smoked', 'frosted'] },
   },
 } satisfies Meta<typeof Card>
 
