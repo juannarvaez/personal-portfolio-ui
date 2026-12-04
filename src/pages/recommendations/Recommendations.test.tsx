@@ -1,0 +1,75 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { LocaleProvider, type Locale } from '@/i18n'
+import { Recommendations } from './Recommendations'
+
+function renderPage(locale: Locale = 'en') {
+  return render(
+    <LocaleProvider initialLocale={locale}>
+      <MemoryRouter>
+        <Recommendations />
+      </MemoryRouter>
+    </LocaleProvider>,
+  )
+}
+
+const activeSlide = () =>
+  screen
+    .getAllByRole('group', { hidden: true })
+    .find(
+      (slide) =>
+        slide.getAttribute('aria-roledescription') === 'slide' &&
+        slide.getAttribute('aria-hidden') === 'false',
+    )!
+
+describe('Recommendations page', () => {
+  it('starts on the newest recommendation', () => {
+    renderPage()
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'What teammates say' }),
+    ).toBeInTheDocument()
+    expect(
+      within(activeSlide()).getByRole('heading', { name: 'Manuel Perche' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Previous recommendation' })).toBeDisabled()
+  })
+
+  it('moves to the next recommendation with the arrow', async () => {
+    renderPage()
+    await userEvent.click(screen.getByRole('button', { name: 'Next recommendation' }))
+    expect(within(activeSlide()).getByRole('heading', { name: 'Ari Woods' })).toBeInTheDocument()
+  })
+
+  it('filters by relationship and starts over', async () => {
+    renderPage()
+    await userEvent.click(screen.getByRole('button', { name: 'Next recommendation' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Clients 2' }))
+
+    expect(
+      screen
+        .getAllByRole('group', { hidden: true })
+        .filter((g) => g.getAttribute('aria-roledescription') === 'slide'),
+    ).toHaveLength(2)
+    expect(within(activeSlide()).getByRole('heading', { name: 'Felix Becker' })).toBeInTheDocument()
+  })
+
+  it('expands the full recommendation', async () => {
+    renderPage()
+    const slide = activeSlide()
+    const toggle = within(slide).getByRole('button', { name: 'Read full recommendation' })
+    expect(within(slide).queryByText(/I’d gladly work with Juan again/)).toBeNull()
+
+    await userEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(within(slide).getByText(/I’d gladly work with Juan again/)).toBeInTheDocument()
+  })
+
+  it('renders in Spanish', () => {
+    renderPage('es')
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Lo que dice mi equipo' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Personas que lideré 3' })).toBeInTheDocument()
+  })
+})

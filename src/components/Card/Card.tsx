@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from 'react'
-import { useLiquidGlass } from '@/components/glass/useLiquidGlass'
+import { useLiquidGlass } from '@/components/glass'
 
-type Variant = 'clear' | 'smoked'
+type Variant = 'clear' | 'smoked' | 'frosted'
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: Variant
@@ -18,7 +18,6 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
  */
 const glassClasses = [
   'isolate overflow-hidden rounded-[2rem] p-6',
-  '[text-shadow:0_1px_2px_rgb(0_0_0/0.2)]',
   // Inner glow + depth
   'shadow-[inset_0_0_40px_rgb(255_255_255/0.1),inset_0_1px_1px_rgb(255_255_255/0.3),0_24px_48px_-16px_rgb(0_0_0/0.5)]',
   'glass-rim',
@@ -27,9 +26,15 @@ const glassClasses = [
   'before:bg-[radial-gradient(90%_70%_at_10%_0%,rgb(255_255_255/0.16),transparent_60%)]',
 ].join(' ')
 
+/** Text shadow that lifts light text off the darker glass variants. */
+const liftedText = '[text-shadow:0_1px_2px_rgb(0_0_0/0.2)]'
+
 const variantClasses: Record<Variant, string> = {
-  clear: 'bg-white/[0.06] supports-[not(backdrop-filter:blur(0))]:bg-slate-700',
-  smoked: 'bg-black/20 supports-[not(backdrop-filter:blur(0))]:bg-slate-900',
+  clear: `bg-white/[0.06] ${liftedText} supports-[not(backdrop-filter:blur(0))]:bg-slate-700`,
+  smoked: `bg-black/20 ${liftedText} supports-[not(backdrop-filter:blur(0))]:bg-slate-900`,
+  // Light frosted pane (glass/card, 18% white) for navy ink text on pale backgrounds
+  frosted:
+    'bg-glass-card text-text-primary supports-[not(backdrop-filter:blur(0))]:bg-surface-mist',
 }
 
 export function Card({

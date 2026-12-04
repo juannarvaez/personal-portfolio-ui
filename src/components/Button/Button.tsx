@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react'
-import { useLiquidGlass } from '@/components/glass/useLiquidGlass'
+import { useLiquidGlass } from '@/components/glass'
 
 type Variant = 'primary' | 'secondary'
 

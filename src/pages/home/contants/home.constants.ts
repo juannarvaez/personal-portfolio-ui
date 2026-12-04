@@ -21,7 +21,14 @@ export interface SectionPreview {
    *    interleave like a constellation.
    */
   placement: string
+  /** Route the card navigates to when clicked. */
+  to?: string
+  /** Modal the card opens when clicked. Cards with neither `to` nor `modal` are not interactive. */
+  modal?: HomeModalId
 }
+
+/** Modals the home can open from a card. */
+export type HomeModalId = 'decisionLog' | 'changelog' | 'howIPlaySupport' | 'contact'
 
 /** Shared by every card on lg+: undo the md offset and center within its rows. */
 const LG_RESET = 'lg:mt-0 lg:row-span-2 lg:self-center'
@@ -30,21 +37,26 @@ export const sectionPreviews: SectionPreview[] = [
   {
     id: 'decisionLog',
     placement: `justify-self-start md:justify-self-start ${LG_RESET} lg:col-start-1 lg:row-start-1 lg:justify-self-end`,
+    modal: 'decisionLog',
   },
   {
     id: 'changelog',
     placement: `justify-self-end md:mt-16 md:justify-self-end ${LG_RESET} lg:col-start-3 lg:row-start-2 lg:justify-self-start`,
+    modal: 'changelog',
   },
   {
     id: 'howIPlaySupport',
     placement: `justify-self-start md:justify-self-start ${LG_RESET} lg:col-start-3 lg:row-start-4 lg:justify-self-end`,
+    modal: 'howIPlaySupport',
   },
   {
     id: 'contact',
     placement: `justify-self-end md:mt-16 md:justify-self-end ${LG_RESET} lg:col-start-1 lg:row-start-5 lg:justify-self-end`,
+    modal: 'contact',
   },
   {
     id: 'testimonials',
     placement: `justify-self-start md:justify-self-start ${LG_RESET} lg:col-start-1 lg:row-start-3 lg:justify-self-start`,
+    to: '/recommendations',
   },
 ]
