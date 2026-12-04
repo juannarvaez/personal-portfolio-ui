@@ -69,16 +69,17 @@ Self-hosted variable fonts via Fontsource, loaded in `src/index.css`:
 | Instrument Sans | Reading and UI (default)   | `font-sans`    |
 | JetBrains Mono  | Labels, metadata, controls | `font-mono`    |
 
-The type scale (`text-h1` … `text-control`) is defined in `tailwind.config.js`. Each token is a
+The type scale (`text-h1` … `text-control`) is defined in the `@theme` block of `src/index.css`. Each token is a
 complete text style, family included, so one class is enough (`<p className="text-label">`).
 Token names are classes, not HTML elements: `<label>` is still only for form fields.
 
 ## Color
 
-The palette is defined in `theme.extend.colors` in `tailwind.config.js` (`bg-accent`,
-`text-text-primary`, `bg-glass-plate`, ...). Token names mirror the Figma variables
+The palette is defined in the `@theme` block of `src/index.css` (`bg-accent`,
+`text-text-primary`, `bg-glass-plate`, ...). Tailwind's default palette is removed, so only these
+tokens exist, plus `white` and `black` for glass effects. Token names mirror the Figma variables
 (`text/primary` → `text-text-primary`). Always use the token, never the raw hex; in custom CSS
-use `--theme(--color-accent)` or `@apply`.
+use `var(--color-accent)` or `--theme(--color-accent)`.
 
 | Group      | Tokens                                                                                       |
 | ---------- | -------------------------------------------------------------------------------------------- |
@@ -88,7 +89,7 @@ use `--theme(--color-accent)` or `@apply`.
 | Borders    | `border-control`, `border-hairline`                                                          |
 | Status     | `status-success`, `status-warning`, `status-danger`                                          |
 
-Usage rules are documented next to the tokens in `tailwind.config.js`.
+Usage rules are documented next to the tokens in `src/index.css`.
 
 ## Notes
 

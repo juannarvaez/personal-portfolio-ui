@@ -20,7 +20,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  */
 const glassClasses = [
   'relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full',
-  'px-8 py-4 text-lg font-semibold tracking-tight text-white',
+  'px-8 py-4 text-button text-text-on-accent',
   '[text-shadow:0_1px_2px_rgb(0_0_0/0.2)]',
   // Inner glow + depth
   'shadow-[inset_0_0_24px_rgb(255_255_255/0.12),inset_0_1px_1px_rgb(255_255_255/0.25),0_12px_32px_-12px_rgb(0_0_0/0.5)]',
@@ -39,9 +39,9 @@ const glassClasses = [
 const variantClasses: Record<Variant, string> = {
   // Clear glass
   primary:
-    'bg-white/[0.06] hover:bg-white/[0.12] supports-[not(backdrop-filter:blur(0))]:bg-slate-700',
+    'bg-white/[0.06] hover:bg-white/[0.12] supports-[not(backdrop-filter:blur(0))]:bg-brand-navy/80',
   // Smoked glass
-  secondary: 'bg-black/20 hover:bg-black/30 supports-[not(backdrop-filter:blur(0))]:bg-slate-900',
+  secondary: 'bg-black/20 hover:bg-black/30 supports-[not(backdrop-filter:blur(0))]:bg-brand-navy',
 }
 
 export function Button({
