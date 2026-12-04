@@ -1,10 +1,49 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import { LocaleProvider } from '@/i18n'
 import { Home } from './Home'
 
+/** Renders Home in a data router, so a test can read and change the URL. */
+function renderAt(path: string) {
+  const router = createMemoryRouter([{ path: '/', element: <Home /> }], { initialEntries: [path] })
+  render(
+    <LocaleProvider initialLocale="en">
+      <RouterProvider router={router} />
+    </LocaleProvider>,
+  )
+  return router
+}
+
 describe('Home', () => {
+  it('keeps the open modal in the URL, and Back closes it', async () => {
+    const user = userEvent.setup()
+    const router = renderAt('/')
+    await user.click(screen.getByRole('button', { name: /^Contact/ }))
+    expect(router.state.location.search).toBe('?modal=contact')
+    expect(screen.getByRole('dialog', { name: 'Contact' })).toBeInTheDocument()
+
+    await act(() => router.navigate(-1))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(router.state.location.search).toBe('')
+  })
+
+  it('opens a modal from a shared link and closes it without leaving the page', async () => {
+    const user = userEvent.setup()
+    const router = renderAt('/?modal=decision-log')
+    const dialog = screen.getByRole('dialog', { name: 'Decision log' })
+
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(router.state.location.search).toBe('')
+    expect(router.state.historyAction).toBe('REPLACE')
+  })
+
+  it('ignores an unknown modal in the URL', () => {
+    renderAt('/?modal=nope')
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
   it('shows the live decision count and the location in the active language', () => {
     render(
       <LocaleProvider initialLocale="es">

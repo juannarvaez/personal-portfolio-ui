@@ -1,5 +1,6 @@
 import {
   Children,
+  isValidElement,
   useRef,
   type CSSProperties,
   type HTMLAttributes,
@@ -113,7 +114,9 @@ export function Carousel({
           const isNext = i === index + 1
           return (
             <div
-              key={i}
+              // Children.toArray gives every element a stable key (its own when it
+              // has one), so filtering the slides keeps each wrapper with its slide
+              key={isValidElement(slide) ? (slide.key ?? i) : i}
               role="group"
               aria-roledescription="slide"
               aria-label={slideLabel(i, total)}

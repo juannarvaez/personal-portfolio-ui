@@ -50,6 +50,18 @@ export const recommendationFilters: RecommendationFilter[] = [
   'clients',
 ]
 
+/** Search param that holds the filter (`/recommendations?filter=led-by-me`). "All" has none. */
+export const FILTER_PARAM = 'filter'
+
+/** URL value of each filter. */
+export const filterSlugs: Record<RecommendationFilter, string> = {
+  all: 'all',
+  leaders: 'leaders',
+  ledByMe: 'led-by-me',
+  peers: 'peers',
+  clients: 'clients',
+}
+
 /** Recommendations shown under a filter, keeping the newest-first order. */
 export function filterRecommendations(
   items: Recommendation[],

@@ -13,8 +13,9 @@ import { ContactModal } from './components/ContactModal'
 import { HowIPlaySupportModal } from './components/HowIPlaySupportModal'
 import { DecisionLogModal } from './components/DecisionLogModal'
 import { decisions } from './constants/decisionLog.constants'
-import { sectionPreviews, type HomeModalId } from './constants/home.constants'
+import { sectionPreviews } from './constants/home.constants'
 import { useConstellationLines } from './hooks/useConstellationLines'
+import { useModalParam } from './hooks/useModalParam'
 import { homeTexts } from './home.i18n'
 
 /** Focus ring shared by the interactive card wrappers (link or button). */
@@ -26,8 +27,8 @@ export function Home() {
   const { containerRef, cardRefs, segments, hub } = useConstellationLines(sectionPreviews.length)
   // One random float phase per card, fixed for the lifetime of the page
   const [floatSeeds] = useState(() => sectionPreviews.map(() => floatSeed()))
-  const [openModal, setOpenModal] = useState<HomeModalId | null>(null)
-  const handleModalClose = () => setOpenModal(null)
+  // The open modal lives in the URL (?modal=), so a reload or a shared link keeps it
+  const { modal: activeModal, openModal, closeModal } = useModalParam()
 
   return (
     <>
@@ -130,7 +131,7 @@ export function Home() {
                   <button
                     type="button"
                     aria-haspopup="dialog"
-                    onClick={() => setOpenModal(modal)}
+                    onClick={() => openModal(modal)}
                     className={cardTriggerClasses}
                   >
                     {card}
@@ -144,10 +145,10 @@ export function Home() {
         </div>
       </div>
 
-      <DecisionLogModal open={openModal === 'decisionLog'} onClose={handleModalClose} />
-      <ChangelogModal open={openModal === 'changelog'} onClose={handleModalClose} />
-      <HowIPlaySupportModal open={openModal === 'howIPlaySupport'} onClose={handleModalClose} />
-      <ContactModal open={openModal === 'contact'} onClose={handleModalClose} />
+      <DecisionLogModal open={activeModal === 'decisionLog'} onClose={closeModal} />
+      <ChangelogModal open={activeModal === 'changelog'} onClose={closeModal} />
+      <HowIPlaySupportModal open={activeModal === 'howIPlaySupport'} onClose={closeModal} />
+      <ContactModal open={activeModal === 'contact'} onClose={closeModal} />
     </>
   )
 }

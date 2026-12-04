@@ -1,17 +1,19 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { createMemoryRouter, RouterProvider } from 'react-router'
 import { LocaleProvider, type Locale } from '@/i18n'
 import { Recommendations } from './Recommendations'
 
-function renderPage(locale: Locale = 'en') {
-  return render(
+function renderPage(locale: Locale = 'en', path = '/recommendations') {
+  const router = createMemoryRouter([{ path: '/recommendations', element: <Recommendations /> }], {
+    initialEntries: [path],
+  })
+  render(
     <LocaleProvider initialLocale={locale}>
-      <MemoryRouter>
-        <Recommendations />
-      </MemoryRouter>
+      <RouterProvider router={router} />
     </LocaleProvider>,
   )
+  return router
 }
 
 function activeSlide() {
@@ -74,5 +76,28 @@ describe('Recommendations page', () => {
       screen.getByRole('heading', { level: 1, name: 'Lo que dice mi equipo' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Personas que lideré 3' })).toBeInTheDocument()
+  })
+  it('keeps the filter in the URL', async () => {
+    const user = userEvent.setup()
+    const router = renderPage()
+    await user.click(screen.getByRole('button', { name: 'People I led 3' }))
+    expect(router.state.location.search).toBe('?filter=led-by-me')
+
+    await user.click(screen.getByRole('button', { name: /^All/ }))
+    expect(router.state.location.search).toBe('')
+  })
+
+  it('restores the filter from a shared link', () => {
+    renderPage('en', '/recommendations?filter=clients')
+    expect(screen.getByRole('button', { name: 'Clients 2' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(within(activeSlide()).getByRole('heading', { name: 'Felix Becker' })).toBeInTheDocument()
+  })
+
+  it('falls back to all recommendations for an unknown filter', () => {
+    renderPage('en', '/recommendations?filter=nope')
+    expect(screen.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'true')
   })
 })

@@ -16,6 +16,7 @@ import {
   recommendations,
   type RecommendationFilter,
 } from './constants/recommendations.constants'
+import { useFilterParam } from './hooks/useFilterParam'
 import { recommendationsTexts } from './recommendations.i18n'
 
 /** Static data, so the per-filter counts and the summary are computed once. */
@@ -41,8 +42,13 @@ const pad = (n: number) => String(n).padStart(2, '0')
  */
 export function Recommendations() {
   const t = useTexts(recommendationsTexts)
-  const [filter, setFilter] = useState<RecommendationFilter>('all')
-  const [index, setIndex] = useState(0)
+  // The filter lives in the URL (?filter=), so a reload or a shared link keeps it
+  const [filter, setFilter] = useFilterParam()
+  // The position belongs to one filter: when the filter changes (a chip, Back, a
+  // link), the carousel starts over at the newest recommendation
+  const [position, setPosition] = useState({ filter, index: 0 })
+  const index = position.filter === filter ? position.index : 0
+  const setIndex = (next: number) => setPosition({ filter, index: next })
 
   const visible = filterRecommendations(recommendations, filter)
   const current = visible[index]
@@ -59,11 +65,6 @@ export function Recommendations() {
     style: toolbarStyle,
     filter: toolbarFilter,
   } = useLiquidGlass<HTMLSpanElement>({ refraction: 30, blur: 10 })
-
-  const handleFilterChange = (next: RecommendationFilter) => {
-    setFilter(next)
-    setIndex(0)
-  }
 
   const slideLabel = (i: number, total: number) => t.slidePosition(i + 1, total)
 
@@ -139,7 +140,7 @@ export function Recommendations() {
               aria-label={t.filtersLabel}
               className="min-w-0"
               value={filter}
-              onValueChange={handleFilterChange}
+              onValueChange={setFilter}
               options={recommendationFilters.map((value) => ({
                 value,
                 label: t.filters[value],

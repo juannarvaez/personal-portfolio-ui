@@ -354,8 +354,11 @@ Put state in the first place on this list that works:
    filters, the open modal, the selected tab.
 
 - State that a visitor would expect to survive a reload or share MUST live in the URL
-  (`/?modal=decision-log`, `/recommendations?filter=managers`). _Why: links can point straight
+  (`/?modal=decision-log`, `/recommendations?filter=led-by-me`). _Why: links can point straight
   to it, and the back button works as expected._
+- Opening something that feels like a new view (a modal) SHOULD add a history entry, so Back
+  closes it. Refining the current view (a filter) SHOULD replace the entry, so Back leaves the
+  page. See `useModalParam` and `useFilterParam`.
 - Values that can be computed from props or state MUST be computed during render, not stored in
   state. _Why: a second copy of the same data gets out of sync._
 - Adding a state management library MUST be approved by the project owner.
@@ -414,7 +417,8 @@ time, it memoizes components, hooks, values, functions and JSX.
 - The root route MUST have an `errorElement` that shows a friendly page with a link home. _Why:
   a visitor should never see a broken screen._
 - Every route except the landing page (`/`) MUST be lazy-loaded with React Router's `lazy`.
-  _Why: the first visit downloads only the landing page._
+  _Why: the first visit downloads only the landing page._ The root route sets
+  `hydrateFallbackElement`, shown while a lazy page downloads on a direct visit.
 
 ```tsx
 {
