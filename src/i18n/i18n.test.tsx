@@ -42,9 +42,7 @@ describe('i18n', () => {
       screen.getByRole('heading', { name: 'Juego de soporte. El equipo gana.' }),
     ).toBeInTheDocument()
     // The contact section card (h3), not the contact modal title that shares its copy
-    expect(
-      screen.getByRole('heading', { level: 3, name: es.home.sections.contact.title }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 3, name: 'Contacto' })).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('es')
     expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('es')
 
@@ -57,7 +55,9 @@ describe('i18n', () => {
     localStorage.setItem(LOCALE_STORAGE_KEY, 'es')
     renderHome()
     expect(screen.getByRole('switch')).toBeChecked()
-    expect(screen.getByText(es.home.tagline)).toBeInTheDocument()
+    expect(
+      screen.getByText('Convierto la estrategia de ingeniería en trabajo entregado.'),
+    ).toBeInTheDocument()
   })
 
   describe('detectLocale', () => {

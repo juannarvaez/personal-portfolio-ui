@@ -1,13 +1,13 @@
-import type { Texts } from '@/i18n'
+import type { RecommendationsTexts } from '../recommendations.i18n'
 
-/** Key of a recommendation's copy in `Texts['recommendations']['items']`. */
-export type RecommendationId = keyof Texts['recommendations']['items']
+/** Key of a recommendation's copy in `RecommendationsTexts['items']`. */
+export type RecommendationId = keyof RecommendationsTexts['items']
 
 /** How the recommender related to me. Its label lives in `recommendations.relationships`. */
-export type Relationship = keyof Texts['recommendations']['relationships']
+export type Relationship = keyof RecommendationsTexts['relationships']
 
 /** Filter chip under the carousel. Its label lives in `recommendations.filters`. */
-export type RecommendationFilter = keyof Texts['recommendations']['filters']
+export type RecommendationFilter = keyof RecommendationsTexts['filters']
 
 /** Every filter but `all`: the bucket a relationship falls into. */
 export type RecommendationGroup = Exclude<RecommendationFilter, 'all'>

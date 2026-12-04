@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Modal } from '@/components/Modal'
 import { SegmentedControl } from '@/components/SegmentedControl'
-import { useI18n } from '@/i18n'
+import { useI18n, useTexts } from '@/i18n'
 import { formatMonthYear } from '@/utils/formatDate'
 import { cn } from '@/utils/cn'
 import { releases } from '../constants/changelog.constants'
 import { positions } from '../constants/experience.constants'
+import { homeTexts } from '../home.i18n'
 
 export interface ChangelogModalProps {
   open: boolean
@@ -31,8 +32,9 @@ const rowClasses = 'border-b border-border-hairline py-3 last:border-b-0'
  *    company, dates, location and highlights
  */
 export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
-  const { dictionary, locale } = useI18n()
-  const t = dictionary.home.changelog
+  const { locale } = useI18n()
+  const texts = useTexts(homeTexts)
+  const t = texts.changelog
   const [view, setView] = useState<ChangelogView>('changelog')
 
   return (
@@ -40,7 +42,7 @@ export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
       open={open}
       onClose={onClose}
       eyebrow="02"
-      title={dictionary.home.sections.changelog.title}
+      title={texts.sections.changelog.title}
       description={t.description}
       closeLabel={t.close}
     >

@@ -5,6 +5,22 @@ import { LocaleProvider } from '@/i18n'
 import { Home } from './Home'
 
 describe('Home', () => {
+  it('shows the live decision count and the location in the active language', () => {
+    render(
+      <LocaleProvider initialLocale="es">
+        <MemoryRouter>
+          <Home />
+        </MemoryRouter>
+      </LocaleProvider>,
+    )
+    expect(
+      screen.getByRole('button', { name: /Registro de decisiones 4 decisiones/ }),
+    ).toBeVisible()
+    expect(
+      screen.getAllByText('Cali, Colombia · UTC-5 · Remoto en horarios de EE. UU.')[0],
+    ).toBeInTheDocument()
+  })
+
   it('opens and closes the decision log from its card', async () => {
     render(
       <LocaleProvider initialLocale="en">

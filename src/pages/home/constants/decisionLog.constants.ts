@@ -1,7 +1,7 @@
-import type { Texts } from '@/i18n'
+import type { HomeTexts } from '../home.i18n'
 
-/** Key of a decision's copy in `Texts['home']['decisionLog']['items']`. */
-export type DecisionId = keyof Texts['home']['decisionLog']['items']
+/** Key of a decision's copy in `HomeTexts['decisionLog']['items']`. */
+export type DecisionId = keyof HomeTexts['decisionLog']['items']
 
 /**
  * One entry of the decision log. Its title and body live in the i18n

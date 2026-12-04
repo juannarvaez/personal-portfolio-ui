@@ -1,6 +1,7 @@
 import { Modal } from '@/components/Modal'
-import { useI18n } from '@/i18n'
+import { useTexts } from '@/i18n'
 import { decisions } from '../constants/decisionLog.constants'
+import { homeTexts } from '../home.i18n'
 
 export interface DecisionLogModalProps {
   open: boolean
@@ -12,15 +13,15 @@ export interface DecisionLogModalProps {
  * grid (one column on small screens), each with its version, company and year.
  */
 export function DecisionLogModal({ open, onClose }: DecisionLogModalProps) {
-  const { dictionary } = useI18n()
-  const t = dictionary.home.decisionLog
+  const texts = useTexts(homeTexts)
+  const t = texts.decisionLog
 
   return (
     <Modal
       open={open}
       onClose={onClose}
       eyebrow="01"
-      title={dictionary.home.sections.decisionLog.title}
+      title={texts.sections.decisionLog.title}
       description={t.description}
       closeLabel={t.close}
     >

@@ -1,7 +1,7 @@
-import type { Texts } from '@/i18n'
+import type { HomeTexts } from '../home.i18n'
 
-/** Key of a section's copy in `Texts['home']['sections']`. */
-export type SectionId = keyof Texts['home']['sections']
+/** Key of a section's copy in `HomeTexts['sections']`. */
+export type SectionId = keyof HomeTexts['sections']
 
 /**
  * Condensed preview of a page section, shown on the home as a mini card.

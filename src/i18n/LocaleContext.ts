@@ -5,7 +5,7 @@ import type { Locale } from './config'
 export interface LocaleContextValue {
   locale: Locale
   setLocale: (locale: Locale) => void
-  /** Dictionary for the active locale, e.g. `dictionary.home.tagline`. */
+  /** Shared copy for the active locale, e.g. `dictionary.languageSwitch.ariaLabel`. Page copy comes from `useTexts`. */
   dictionary: Texts
 }
 
