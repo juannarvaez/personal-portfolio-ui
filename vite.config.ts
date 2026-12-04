@@ -1,11 +1,18 @@
 import { fileURLToPath, URL } from 'node:url'
+import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
+import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    // React Compiler memoizes components and hooks (docs/decisions/0002-use-react-compiler.md).
+    // 'all_errors' fails the build when a component cannot be compiled, instead of skipping it.
+    babel({ presets: [reactCompilerPreset({ panicThreshold: 'all_errors' })] }),
+    tailwindcss(),
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

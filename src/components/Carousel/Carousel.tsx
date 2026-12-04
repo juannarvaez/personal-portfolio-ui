@@ -24,6 +24,10 @@ export interface CarouselProps extends Omit<HTMLAttributes<HTMLElement>, 'childr
 /** Horizontal distance (px) a touch has to travel to count as a swipe. */
 const SWIPE_THRESHOLD = 48
 
+// Defined here, not inline in the props: React Compiler cannot compile a
+// component whose parameter defaults are inline functions.
+const defaultSlideLabel = (i: number, total: number) => `${i + 1} / ${total}`
+
 /**
  * Peek carousel: the slide in focus sits on the left and the next one peeks in
  * from the right, smaller and faded; slides already passed fade out.
@@ -43,7 +47,7 @@ export function Carousel({
   index,
   onIndexChange,
   children,
-  slideLabel = (i, total) => `${i + 1} / ${total}`,
+  slideLabel = defaultSlideLabel,
   className = '',
   onKeyDown,
   ...props
