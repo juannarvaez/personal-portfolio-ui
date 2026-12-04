@@ -58,8 +58,14 @@ export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
       </div>
 
       {/* The padding, cancelled by the negative margin, keeps the plates' rims and
-        shadows from being clipped by the scroll area */}
-      <div className="-mx-2 -mb-2 min-h-0 overflow-y-auto overscroll-contain px-2 pb-2">
+        shadows from being clipped by the scroll area. It holds no links or buttons,
+        so it takes focus itself: keyboard users scroll it with the arrow keys */}
+      <div
+        role="region"
+        aria-label={t.views[view]}
+        tabIndex={0}
+        className="-mx-2 -mb-2 min-h-0 overflow-y-auto overscroll-contain rounded-3xl px-2 pb-2 focus-visible:outline-2 focus-visible:outline-accent"
+      >
         {view === 'changelog' ? (
           <ol aria-label={t.views.changelog} className={cn(plateClasses, 'px-6 py-2')}>
             {releases.map(({ id, version, organizations, year }) => (

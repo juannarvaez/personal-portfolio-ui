@@ -14,5 +14,5 @@ Code, comments, JSDoc and docs are written in English, even when the conversatio
 
 - `npm run dev`: start the dev server.
 - `npm run storybook`: start Storybook.
-- `npm run check`: run every check (types, lint, format, tests, build). Run it before opening a
+- `npm run check`: run every check (types, lint, format, unit, story and end-to-end tests, build). Run it before opening a
   pull request (see section 11 of the standards).

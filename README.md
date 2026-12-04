@@ -55,6 +55,7 @@ violation fails the run. Use the toolbar in Storybook to switch the components' 
 | `npm run test:unit`       | Unit and integration tests (jsdom)     |
 | `npm run test:storybook`  | Stories in Chromium, checked with axe  |
 | `npm run test:coverage`   | Unit tests with a coverage report      |
+| `npm run test:e2e`        | Build + Playwright smoke and axe tests |
 | `npm run check`           | Everything to run before a PR          |
 | `npm run storybook`       | Storybook at http://localhost:6006     |
 | `npm run build-storybook` | Static Storybook build                 |
