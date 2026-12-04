@@ -28,7 +28,19 @@ export interface SectionPreview {
 }
 
 /** Modals the home can open from a card. */
-export type HomeModalId = 'decisionLog' | 'changelog' | 'howIPlaySupport' | 'contact'
+export const HOME_MODALS = ['decisionLog', 'changelog', 'howIPlaySupport', 'contact'] as const
+export type HomeModalId = (typeof HOME_MODALS)[number]
+
+/** Search param that holds the open modal, so a link can open it (`/?modal=decision-log`). */
+export const MODAL_PARAM = 'modal'
+
+/** URL value of each modal. */
+export const modalSlugs: Record<HomeModalId, string> = {
+  decisionLog: 'decision-log',
+  changelog: 'changelog',
+  howIPlaySupport: 'how-i-play-support',
+  contact: 'contact',
+}
 
 /** Shared by every card on lg+: undo the md offset and center within its rows. */
 const LG_RESET = 'lg:mt-0 lg:row-span-2 lg:self-center'
