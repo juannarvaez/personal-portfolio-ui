@@ -31,11 +31,10 @@ const glassClasses = [
 const liftedText = '[text-shadow:0_1px_2px_rgb(0_0_0/0.2)]'
 
 const variantClasses: Record<Variant, string> = {
-  clear: cn('bg-white/[0.06] supports-[not(backdrop-filter:blur(0))]:bg-brand-navy/80', liftedText),
-  smoked: cn('bg-black/20 supports-[not(backdrop-filter:blur(0))]:bg-brand-navy', liftedText),
+  clear: cn('bg-white/[0.06] solid-glass:bg-surface-white', liftedText),
+  smoked: cn('bg-black/20 solid-glass:bg-surface-white', liftedText),
   // Light frosted pane (glass/card, 18% white) for navy ink text on pale backgrounds
-  frosted:
-    'bg-glass-card text-text-primary supports-[not(backdrop-filter:blur(0))]:bg-surface-mist',
+  frosted: 'bg-glass-card text-text-primary',
 }
 
 export function Card({

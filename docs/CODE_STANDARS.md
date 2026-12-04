@@ -582,10 +582,15 @@ The target is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA. Every UI chang
 
 - **Reduced motion:** every animation and transition MUST have a `motion-reduce:` version without
   movement (no sliding, scaling or floating). Fades and color changes may stay.
-- **Reduced transparency:** glass surfaces MUST turn solid with the `reduced-transparency:` variant
-  (a custom variant in `src/index.css`). Only Chromium browsers support it today, so it is a
-  progressive enhancement.
-- **More contrast:** glass surfaces MUST strengthen borders and text with `contrast-more:`.
+- **Reduced transparency:** glass surfaces MUST turn solid under the `solid-glass:` variant (a
+  custom variant in `src/index.css`). It applies when the visitor asks for reduced transparency
+  or more contrast, or when the browser cannot blur the backdrop. The glass tokens (`bg-glass-*`)
+  turn solid on their own; glass made with raw white or black (`bg-black/20`) MUST add a
+  `solid-glass:` class with its solid color. Only Chromium supports
+  `prefers-reduced-transparency` today, so that part is a progressive enhancement.
+- **More contrast:** glass turns solid (see above), the `glass-rim` becomes a solid border with
+  3:1 contrast, and secondary and muted text use the main ink. These live in `src/index.css`;
+  anything else that needs strengthening MUST use `contrast-more:`.
 - **Zoom:** the layout MUST work at 200% zoom and at 320 px wide without horizontal scrolling.
 
 ### Checks

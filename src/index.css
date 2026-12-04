@@ -194,6 +194,43 @@
 }
 
 /*
+ * Solid glass (docs/CODE_STANDARS.md, section 7). Glass turns into solid
+ * surfaces when the visitor asks for less transparency or more contrast, or
+ * when the browser cannot blur what is behind an element:
+ * - the glass tokens switch to solid colors, so every `bg-glass-*` follows;
+ * - glass made with raw white or black (`bg-black/20`) adds a `solid-glass:`
+ *   class with its solid color.
+ * Only Chromium supports prefers-reduced-transparency today; elsewhere it is
+ * ignored, so this is a progressive enhancement.
+ */
+@custom-variant solid-glass {
+  @supports not (backdrop-filter: blur(0)) {
+    @slot;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    @slot;
+  }
+  @media (prefers-contrast: more) {
+    @slot;
+  }
+}
+
+:root {
+  @variant solid-glass {
+    --color-glass-card: var(--color-surface-mist);
+    --color-glass-control: var(--color-surface-white);
+    --color-glass-panel: var(--color-surface-mist);
+    --color-glass-plate: var(--color-surface-white);
+  }
+
+  /* More contrast: supporting and muted text use the main ink */
+  @variant contrast-more {
+    --color-text-secondary: var(--color-text-primary);
+    --color-text-muted: var(--color-text-primary);
+  }
+}
+
+/*
  * Type scale: each `text-*` token also sets its font family, so a single class
  * reproduces the Figma text style (e.g. `text-label` → JetBrains Mono 12px).
  * Size / line height / tracking / weight come from the @theme block above;
@@ -354,5 +391,12 @@
     mask:
       linear-gradient(#000 0 0) content-box exclude,
       linear-gradient(#000 0 0);
+  }
+
+  /* More contrast: a solid rim that meets the 3:1 contrast for UI components */
+  @media (prefers-contrast: more) {
+    &::after {
+      background: var(--color-border-control);
+    }
   }
 }

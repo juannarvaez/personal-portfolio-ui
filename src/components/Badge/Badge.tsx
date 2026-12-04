@@ -21,7 +21,7 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'child
 const badgeClasses = [
   'relative isolate inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 rounded-full px-3.5 py-1.5',
   'text-label text-accent',
-  'bg-glass-plate backdrop-blur-md supports-[not(backdrop-filter:blur(0))]:bg-surface-white',
+  'bg-glass-plate backdrop-blur-md',
   'shadow-[inset_0_1px_1px_rgb(255_255_255/0.5),0_4px_12px_-6px_rgb(0_0_0/0.2)]',
   'glass-rim',
 ].join(' ')

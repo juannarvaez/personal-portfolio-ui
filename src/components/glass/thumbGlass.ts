@@ -20,7 +20,7 @@ export const thumbGlideClasses = [
  */
 export const blueGlassThumbClasses = [
   'isolate overflow-hidden glass-rim',
-  'bg-accent/50 supports-[not(backdrop-filter:blur(0))]:bg-accent',
+  'bg-accent/50 solid-glass:bg-accent',
   'shadow-[inset_0_0_14px_rgb(255_255_255/0.1),inset_0_1px_1px_rgb(255_255_255/0.3),0_8px_16px_-6px_rgb(0_0_0/0.4)]',
   'before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit]',
   'before:bg-[radial-gradient(90%_70%_at_10%_0%,rgb(255_255_255/0.16),transparent_60%)]',
